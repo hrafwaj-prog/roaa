@@ -1,0 +1,1286 @@
+/* ===== أساسيات ===== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f5f7fa;
+  color: #222;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ===== الشريط العلوي ===== */
+.top-bar {
+  background: #163a5a;
+  padding: 8px 20px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.top-bar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.lang-btn {
+  background: #e67e22;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-left: 20px;
+}
+
+/* ===== الهيدر واللوجو ===== */
+header {
+  background: #1f4e78;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.logo {
+  height: 150px;
+  width: auto;
+}
+
+/* ===== القائمة ===== */
+nav {
+  background: white;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav a {
+  color: #1f4e78;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #e67e22;
+}
+
+/* ===== الأقسام ===== */
+main {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.service {
+  background: white;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+}
+
+.countries {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.country {
+  background: #f5f7fa;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  font-weight: bold;
+  color: #1f4e78;
+}
+
+/* ===== نموذج الاستفسار ===== */
+.inquiry-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 20px;
+  padding: 24px;
+  background: #eef3f9;
+  border: 1px solid #d3dfec;
+  border-radius: 12px;
+}
+
+.inquiry-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  color: #1f4e78;
+}
+
+.inquiry-form input,
+.inquiry-form select,
+.inquiry-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  background: #ffffff;
+  border: 2px solid #c3d2e3;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #222;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.inquiry-form input:hover,
+.inquiry-form select:hover,
+.inquiry-form textarea:hover {
+  border-color: #8fa9c4;
+}
+
+.inquiry-form input:focus,
+.inquiry-form select:focus,
+.inquiry-form textarea:focus {
+  outline: none;
+  border-color: #e67e22;
+  box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.18);
+}
+
+.inquiry-form textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* التفاصيل والزر والرسالة بعرض كامل */
+.inquiry-form label:nth-child(7),
+.inquiry-form button,
+#formMessage {
+  grid-column: 1 / -1;
+}
+
+.inquiry-form button {
+  background: #e67e22;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.inquiry-form button:hover {
+  background: #cf6d17;
+}
+
+.inquiry-form button:active {
+  transform: scale(0.98);
+}
+
+.inquiry-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#formMessage {
+  margin: 0;
+  font-weight: bold;
+  color: #1f4e78;
+  text-align: center;
+}
+
+/* ===== الفوتر ===== */
+footer {
+  background: #163a5a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+  font-size: 14px;
+}
+
+/* ===== زر الواتساب ===== */
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: #25d366;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== الموبايل ===== */
+@media (max-width: 600px) {
+  .logo {
+    height: 100px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 14px;
+  }
+
+  .countries {
+    grid-template-columns: 1fr;
+  }
+
+  .top-bar {
+    text-align: center;
+  }
+
+  .inquiry-form {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+}
+
+/* ===== فريق العمل ===== */
+
+.team-card img {
+  height: 280px;
+}
+
+.team-card {
+  text-align: center;
+}
+
+.team-card .position {
+  color: var(--orange);
+  font-weight: bold;
+}
+
+.team-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media(max-width:900px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:600px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   BUILD YOUR DREAM TRIP
+========================================= */
+
+.tb-builder {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: clamp(16px,3vw,32px);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tb-stepper {
+  display: grid;
+  grid-template-columns: repeat(6,1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.tb-step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: #9aa7b4;
+  font-size: 12px;
+}
+
+.tb-step span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid #cbd5e1;
+  flex: none;
+  font-weight: bold;
+}
+
+.tb-step small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tb-step.active {
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.tb-step.active span {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+.tb-step.done span {
+  background: #e7f7ef;
+  color: #17844d;
+  border-color: #b7e4ca;
+}
+
+.tb-progress {
+  height: 6px;
+  background: #edf1f5;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 26px;
+}
+
+.tb-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg,var(--orange),#f6b45f);
+  border-radius: 99px;
+  transition: width .3s;
+}
+
+.tb-panel-head {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.tb-step-label {
+  color: var(--orange);
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.tb-panel-head h2 {
+  color: var(--blue);
+  margin: 8px 0;
+  font-size: clamp(23px,3vw,32px);
+}
+
+.tb-panel-head p {
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* Regions */
+
+.tb-region-grid {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 10px;
+}
+
+.tb-region {
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: linear-gradient(145deg,#f7fbff,#fff);
+  padding: 15px 10px;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: .2s;
+  min-height: 120px;
+}
+
+.tb-region:hover,
+.tb-region.selected {
+  border-color: var(--orange);
+  box-shadow: 0 5px 15px rgba(230,126,34,.12);
+  transform: translateY(-2px);
+}
+
+.tb-region.selected {
+  background: #fff7ed;
+}
+
+.tb-region-icon {
+  font-size: 28px;
+}
+
+.tb-region strong {
+  color: var(--blue);
+}
+
+.tb-region small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Destination search */
+
+.tb-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin: 20px 0 12px;
+  background: #f9fbfd;
+}
+
+.tb-search input {
+  border: 0;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.tb-country-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  color: var(--blue);
+  margin: 10px 0;
+}
+
+.tb-country-heading span {
+  font-size: 12px;
+  color: var(--orange);
+  font-weight: bold;
+}
+
+.tb-country-list {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  max-height: 460px;
+  overflow: auto;
+  padding: 3px;
+}
+
+.tb-country-wrap {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.tb-country {
+  width: 100%;
+  border: 0;
+  background: white;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  text-align: start;
+  color: var(--text);
+}
+
+.tb-country.selected {
+  background: #fff8f0;
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.tb-flag {
+  font-size: 23px;
+}
+
+.tb-country-name {
+  flex: 1;
+}
+
+.tb-check {
+  color: var(--orange);
+  font-weight: bold;
+}
+
+.tb-city-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 10px 10px;
+}
+
+.tb-city-options small {
+  width: 100%;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tb-city {
+  border: 1px solid #dce5ed;
+  background: #f7fafc;
+  color: #526273;
+  border-radius: 30px;
+  padding: 5px 9px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.tb-city.selected {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.tb-empty {
+  grid-column: 1/-1;
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.tb-selected-box {
+  margin-top: 14px;
+  background: #f7fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.tb-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.tb-pill {
+  background: #eaf2f8;
+  border-radius: 30px;
+  padding: 5px 10px;
+  color: var(--blue);
+  font-size: 13px;
+}
+
+.tb-pill button {
+  border: 0;
+  background: transparent;
+  color: var(--orange);
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  margin-inline-start: 5px;
+}
+
+/* Choices */
+
+.tb-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+
+.tb-choice {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 16px;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
+  min-height: 120px;
+}
+
+.tb-choice > span {
+  font-size: 30px;
+}
+
+.tb-choice strong {
+  color: var(--blue);
+}
+
+.tb-choice:hover,
+.tb-choice.selected {
+  border-color: var(--orange);
+  background: #fff8f0;
+  box-shadow: 0 5px 15px rgba(230,126,34,.1);
+}
+
+.tb-help {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Dates */
+
+.tb-date-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.tb-date-fields label,
+.tb-final-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.tb-date-fields input,
+.tb-final-fields input,
+.tb-final-fields textarea {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  font: inherit;
+  width: 100%;
+  background: #fff;
+  color: var(--text);
+}
+
+/* Travelers */
+
+.tb-counter-list {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.tb-counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 5px;
+}
+
+.tb-counter > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tb-counter strong {
+  color: var(--blue);
+  font-size: 17px;
+}
+
+.tb-counter small {
+  color: var(--muted);
+}
+
+.tb-counter-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.tb-counter-buttons button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  color: var(--blue);
+}
+
+.tb-counter-buttons b {
+  min-width: 20px;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* Budget & interests */
+
+.tb-subheading {
+  color: var(--blue);
+  margin: 20px 0 12px;
+}
+
+.tb-budget-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tb-budget {
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 30px;
+  padding: 10px 14px;
+  cursor: pointer;
+  color: var(--blue);
+}
+
+.tb-budget.selected,
+.tb-budget:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+
+.tb-interest-grid .tb-choice {
+  min-height: 95px;
+  padding: 12px;
+}
+
+.tb-interest-grid .tb-choice > span {
+  font-size: 25px;
+}
+
+/* Summary */
+
+.tb-summary {
+  background: linear-gradient(135deg,#f7fbff,#fff7ed);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.tb-summary h3 {
+  color: var(--blue);
+  text-align: center;
+  margin: 0 0 15px;
+}
+
+.tb-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+}
+
+.tb-summary-grid > div {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 13px;
+}
+
+.tb-summary-grid span {
+  font-size: 22px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.tb-summary-grid strong {
+  color: var(--blue);
+  font-size: 13px;
+}
+
+.tb-summary-grid p {
+  margin: 7px 0 0;
+  line-height: 1.7;
+  color: #526273;
+  overflow-wrap: anywhere;
+}
+
+.tb-summary-grid small {
+  color: var(--orange);
+}
+
+/* Final fields */
+
+.tb-final-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.tb-notes-label {
+  grid-column: 1/-1;
+}
+
+/* Buttons */
+
+.tb-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.tb-back,
+.tb-next,
+.tb-send {
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.tb-back {
+  background: #edf2f7;
+  color: var(--blue);
+}
+
+.tb-next,
+.tb-send {
+  background: var(--orange);
+  color: white;
+}
+
+.tb-next:hover,
+.tb-send:hover {
+  background: #cf6d17;
+}
+
+.tb-next span {
+  margin-inline-start: 8px;
+}
+
+/* Dream Trip Responsive */
+
+@media(max-width:900px) {
+  .tb-region-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .tb-choice-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .tb-country-list {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .tb-step small {
+    display: none;
+  }
+
+  .tb-step {
+    justify-content: center;
+  }
+}
+
+@media(max-width:600px) {
+  .tb-builder {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .tb-region-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .tb-region {
+    min-height: 105px;
+  }
+
+  .tb-country-list {
+    grid-template-columns: 1fr;
+    max-height: 350px;
+  }
+
+  .tb-choice-grid {
+    gap: 8px;
+  }
+
+  .tb-choice {
+    min-height: 105px;
+    padding: 12px 8px;
+  }
+
+  .tb-date-fields,
+  .tb-final-fields,
+  .tb-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tb-notes-label {
+    grid-column: auto;
+  }
+
+  .tb-actions button {
+    flex: 1;
+  }
+
+  .tb-stepper {
+    gap: 3px;
+  }
+
+  .tb-step span {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+/* =========================================
+   FLIGHT REQUEST BUILDER
+========================================= */
+
+.flight-request-section {
+  padding: 35px 0 60px;
+}
+
+.flight-request-box {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.flight-request-header {
+  background: linear-gradient(135deg, #163a5a, #28749a);
+  color: white;
+  padding: 30px;
+}
+
+.flight-request-header h2 {
+  margin: 0 0 10px;
+  font-size: 28px;
+}
+
+.flight-request-header p {
+  margin: 0;
+  line-height: 1.8;
+  opacity: .9;
+}
+
+.flight-request-body {
+  padding: 28px;
+}
+
+/* Trip type options */
+
+.flight-type-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.flight-type-option {
+  position: relative;
+}
+
+.flight-type-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flight-type-option label {
+  display: block;
+  padding: 15px 10px;
+  border: 2px solid var(--border);
+  border-radius: 13px;
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.flight-type-option input:checked + label {
+  border-color: var(--orange);
+  background: #fff7ed;
+  color: #c66a16;
+}
+
+.flight-type-option label:hover {
+  border-color: var(--orange);
+}
+
+/* Flight fields */
+
+.flight-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.flight-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.flight-field.full {
+  grid-column: 1/-1;
+}
+
+.flight-field label {
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.flight-field input,
+.flight-field select,
+.flight-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #ccd7e2;
+  border-radius: 11px;
+  background: white;
+  font-size: 15px;
+  font-family: inherit;
+  color: #222;
+  transition: .2s;
+}
+
+.flight-field input:focus,
+.flight-field select:focus,
+.flight-field textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(230,126,34,.12);
+}
+
+.flight-field input:hover,
+.flight-field select:hover,
+.flight-field textarea:hover {
+  border-color: #8fa9c4;
+}
+
+.flight-field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.flight-field small {
+  color: var(--muted);
+  font-weight: normal;
+  line-height: 1.6;
+}
+
+/* Travelers */
+
+.flight-travelers {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.flight-traveler-counter {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 15px;
+  text-align: center;
+}
+
+.flight-traveler-counter strong {
+  display: block;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+
+.flight-traveler-counter small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.flight-counter-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.flight-counter-controls button {
+  border: 0;
+  background: var(--blue);
+  color: white;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  transition: .2s;
+}
+
+.flight-counter-controls button:hover {
+  background: var(--orange);
+}
+
+.flight-counter-controls span {
+  font-size: 18px;
+  font-weight: bold;
+  min-width: 20px;
+}
+
+/* Preferences */
+
+.flight-checkbox-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.flight-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  background: #f8fafc;
+  transition: .2s;
+}
+
+.flight-check:hover {
+  border-color: var(--orange);
+  background: #fff8f0;
+}
+
+.flight-check input {
+  accent-color: var(--orange);
+  width: 18px;
+  height: 18px;
+}
+
+/* Section headings */
+
+.flight-section-label {
+  margin: 28px 0 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--blue);
+}
+
+/* Multi-city */
+
+.flight-multicity-box {
+  background: #f4f8fb;
+  border: 1px dashed #a9bdcf;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 18px 0;
+}
+
+.flight-hidden {
+  display: none !important;
+}
+
+/* Submit button */
+
+.flight-submit-btn {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e67e22, #f39b43);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 22px;
+  transition: .2s;
+  font-family: inherit;
+}
+
+.flight-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(230,126,34,.25);
+}
+
+.flight-submit-btn:active {
+  transform: scale(.98);
+}
+
+.flight-submit-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.flight-request-note {
+  text-align: center;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+/* Flight Responsive */
+
+@media(max-width:900px) {
+  .flight-travelers {
+    gap: 10px;
+  }
+
+  .flight-traveler-counter {
+    padding: 12px 8px;
+  }
+}
+
+@media(max-width:600px) {
+  .flight-request-section {
+    padding: 20px 0 40px;
+  }
+
+  .flight-request-box {
+    border-radius: 18px;
+  }
+
+  .flight-request-header {
+    padding: 23px;
+  }
+
+  .flight-request-header h2 {
+    font-size: 23px;
+  }
+
+  .flight-request-body {
+    padding: 18px;
+  }
+
+  .flight-type-options {
+    grid-template-columns: 1fr;
+  }
+
+  .flight-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flight-field.full {
+    grid-column: auto;
+  }
+
+  .flight-travelers {
+    grid-template-columns: 1fr;
+  }
+
+  .flight-checkbox-row {
+    flex-direction: column;
+  }
+
+  .flight-check {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .flight-submit-btn {
+    font-size: 15px;
+    padding: 15px;
+  }
+}

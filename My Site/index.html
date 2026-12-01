@@ -1,0 +1,6951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Roaa Travels - خدمات التأشيرات، حجز الطيران، الرحلات السياحية والفنادق">
+<title>Roaa Travels | ودمتم مسافرين</title>
+
+<style>
+:root {
+  --blue: #163a5a;
+  --blue2: #1f4e78;
+  --orange: #e67e22;
+  --light: #f5f7fa;
+  --white: #fff;
+  --text: #222;
+  --muted: #667788;
+  --border: #e2e8f0;
+  --radius: 18px;
+  --shadow: 0 8px 30px rgba(22,58,90,.08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--light);
+  color: var(--text);
+}
+
+a { text-decoration: none; color: inherit; }
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.topbar {
+  background: var(--blue);
+  color: white;
+  padding: 9px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.topbar a { color: white; }
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.lang-btn {
+  background: var(--orange);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.header {
+  background: white;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  width: 100px;
+  max-height: 80px;
+  object-fit: contain;
+}
+
+.brand-text h1 {
+  color: var(--blue);
+  margin: 0;
+  font-size: 24px;
+}
+
+.brand-text p {
+  color: var(--orange);
+  margin: 5px 0 0;
+}
+
+.nav {
+  background: white;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 12px 4%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 10px rgba(0,0,0,.05);
+}
+
+.nav a {
+  padding: 10px 14px;
+  border-radius: 9px;
+  font-weight: bold;
+  color: var(--blue);
+  font-size: 14px;
+  transition: .2s;
+}
+
+.nav a:hover,
+.nav a.active {
+  background: var(--blue);
+  color: white;
+}
+
+.container {
+  width: 92%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.hero {
+  margin: 25px auto;
+  border-radius: 25px;
+  overflow: hidden;
+  min-height: 400px;
+  padding: 65px 7%;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(12,35,57,.85), rgba(12,35,57,.35)),
+    url("https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content { max-width: 650px; }
+
+.hero h2 {
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.35;
+  margin: 0 0 18px;
+}
+
+.hero p {
+  font-size: 19px;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  border: none;
+  background: var(--orange);
+  color: white;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: #cf6d17;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid white;
+  margin-inline-start: 8px;
+}
+
+.btn-outline:hover { background: white; color: var(--blue); }
+
+.section { padding: 45px 0; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  color: var(--blue);
+  font-size: 30px;
+  margin: 0 0 12px;
+}
+
+.section-title p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(22,58,90,.12);
+}
+
+.card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.card-body { padding: 22px; }
+
+.card h3 {
+  color: var(--blue);
+  margin: 0 0 12px;
+  font-size: 21px;
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 0 0 18px;
+}
+
+.card .btn { width: 100%; text-align: center; }
+
+.icon-card {
+  padding: 25px;
+  text-align: center;
+}
+
+.icon-card .icon {
+  font-size: 44px;
+  margin-bottom: 15px;
+}
+
+.icon-card h3 { font-size: 20px; }
+
+.page-banner {
+  background: linear-gradient(135deg, var(--blue), var(--blue2));
+  color: white;
+  padding: 55px 5%;
+  text-align: center;
+}
+
+.page-banner h2 {
+  font-size: 36px;
+  margin: 0 0 15px;
+}
+
+.page-banner p {
+  max-width: 800px;
+  margin: auto;
+  line-height: 1.9;
+}
+
+.content-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+
+.content-box h2, .content-box h3 { color: var(--blue); }
+
+.content-box p, .content-box li {
+  line-height: 2;
+  color: #526273;
+}
+
+.country-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.country-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.country-card .flag { font-size: 34px; }
+.country-card h3 { margin: 0 0 8px; color: var(--blue); }
+.country-card p { margin: 0 0 10px; color: var(--muted); line-height: 1.7; }
+.country-card a { color: var(--orange); font-weight: bold; }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.feature {
+  background: white;
+  border-radius: 14px;
+  padding: 25px 15px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.feature span { font-size: 35px; }
+.feature h3 { color: var(--blue); }
+.feature p { color: var(--muted); line-height: 1.7; }
+
+.team-card img { height: 280px; }
+.team-card { text-align: center; }
+.team-card .position { color: var(--orange); font-weight: bold; }
+.team-card .btn { margin-top: 5px; }
+
+.form-box {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 30px;
+  border: 1px solid var(--border);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: bold;
+  color: var(--blue);
+}
+
+.form-grid .full { grid-column: 1/-1; }
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  padding: 13px;
+  border: 1px solid #ccd7e2;
+  border-radius: 9px;
+  width: 100%;
+  font-size: 15px;
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(230,126,34,.15);
+}
+
+.form-grid button { grid-column: 1/-1; }
+
+#formMessage {
+  text-align: center;
+  font-weight: bold;
+  padding-top: 12px;
+}
+
+.map-placeholder {
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 300px;
+  background: #e6eef5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.map-placeholder h3 { color: var(--blue); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+}
+
+.contact-item {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.contact-item h3 { color: var(--blue); }
+.contact-item p { color: var(--muted); line-height: 1.8; }
+
+.cta {
+  background: var(--blue);
+  color: white;
+  border-radius: 20px;
+  padding: 40px 25px;
+  text-align: center;
+  margin: 35px auto;
+}
+
+.cta h2 { margin-top: 0; }
+.cta p { line-height: 1.8; }
+
+.footer {
+  background: #102c45;
+  color: white;
+  padding: 40px 5% 20px;
+  margin-top: 40px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 30px;
+}
+
+.footer h3 { color: #f6a04d; }
+
+.footer p, .footer a {
+  line-height: 2;
+  color: #e0e8ef;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.copyright {
+  border-top: 1px solid rgba(255,255,255,.2);
+  margin-top: 25px;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 22px;
+  left: 20px;
+  background: #25d366;
+  color: white;
+  border-radius: 50px;
+  padding: 14px 20px;
+  font-weight: bold;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+
+.back-btn {
+  display: inline-block;
+  margin: 20px 0;
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.hidden { display: none !important; }
+
+@media(max-width:900px) {
+  .grid { grid-template-columns: repeat(2,1fr); }
+  .features { grid-template-columns: repeat(2,1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:600px) {
+  .topbar { justify-content: center; text-align: center; }
+  .topbar-right { justify-content: center; }
+  .header { justify-content: center; text-align: center; }
+  .brand { flex-direction: column; }
+  .brand img { width: 85px; }
+  .nav { position: static; gap: 4px; }
+  .nav a { padding: 8px 10px; font-size: 13px; }
+  .hero { padding: 40px 25px; min-height: 350px; }
+  .hero h2 { font-size: 32px; }
+  .hero p { font-size: 16px; }
+  .grid, .country-grid, .features, .contact-grid, .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .full { grid-column: auto; }
+  .page-banner h2 { font-size: 28px; }
+  .content-box { padding: 20px; }
+  .whatsapp { bottom: 15px; left: 12px; }
+}
+
+/* =========================================
+   BUILD YOUR DREAM TRIP - UI
+========================================= */
+.tb-builder {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:clamp(16px,3vw,30px);
+  box-shadow:var(--shadow);
+}
+
+.tb-stepper {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.tb-step {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.tb-step span {
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#eaf0f5;
+  color:var(--blue);
+  font-weight:700;
+  border:2px solid transparent;
+}
+
+.tb-step.active span {
+  background:var(--orange);
+  color:#fff;
+  border-color:#f5c28f;
+  box-shadow:0 0 0 4px rgba(230,126,34,.12);
+}
+
+.tb-step.done span { background:var(--blue); color:#fff; }
+.tb-step small { line-height:1.4; }
+
+.tb-progress {
+  height:7px;
+  background:#eaf0f5;
+  border-radius:20px;
+  overflow:hidden;
+  margin:0 0 25px;
+}
+
+.tb-progress span {
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,var(--orange),#f4b46f);
+  border-radius:inherit;
+  transition:width .3s ease;
+}
+
+.tb-region-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin:20px 0;
+}
+
+.tb-region {
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:#fff;
+  padding:16px 12px;
+  cursor:pointer;
+  text-align:center;
+  transition:.2s;
+  color:var(--text);
+}
+
+.tb-region:hover,
+.tb-region.selected {
+  border-color:var(--orange);
+  background:#fff8f0;
+  transform:translateY(-2px);
+}
+
+.tb-region .tb-region-icon {
+  font-size:28px;
+  display:block;
+  margin-bottom:8px;
+}
+
+.tb-region strong {
+  display:block;
+  color:var(--blue);
+  margin-bottom:6px;
+}
+
+.tb-region small {
+  color:var(--muted);
+  line-height:1.5;
+}
+
+.tb-search {
+  width:100%;
+  padding:13px 15px;
+  border:1px solid #ccd7e2;
+  border-radius:12px;
+  margin:12px 0 18px;
+  font-size:16px;
+}
+
+.tb-country-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+
+.tb-country-wrap {
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:10px;
+  background:#fff;
+}
+
+.tb-country {
+  width:100%;
+  border:1px solid transparent;
+  background:#f7f9fb;
+  border-radius:10px;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  text-align:start;
+  color:var(--blue);
+}
+
+.tb-country.selected {
+  background:#fff5e9;
+  border-color:#f1b777;
+}
+
+.tb-flag { font-size:25px; }
+.tb-country-name { font-weight:700; flex:1; }
+.tb-check { font-size:20px; color:var(--orange); font-weight:700; }
+
+.tb-city-options {
+  padding:10px 4px 2px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+
+.tb-city-options small {
+  width:100%;
+  color:var(--muted);
+  margin-bottom:3px;
+}
+
+.tb-city {
+  border:1px solid var(--border);
+  background:#fff;
+  color:var(--blue);
+  border-radius:20px;
+  padding:7px 10px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.tb-city.selected {
+  background:var(--blue);
+  color:#fff;
+  border-color:var(--blue);
+}
+
+.tb-choice-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:18px 0;
+}
+
+.tb-choice {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:15px;
+  padding:18px 12px;
+  min-height:110px;
+  cursor:pointer;
+  color:var(--blue);
+  text-align:center;
+}
+
+.tb-choice span { font-size:27px; }
+
+.tb-choice.selected {
+  background:#fff5e9;
+  border-color:var(--orange);
+  box-shadow:0 0 0 2px rgba(230,126,34,.08);
+}
+
+.tb-counter {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  background:#f7f9fb;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:14px 16px;
+  margin:10px 0;
+}
+
+.tb-counter-controls {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.tb-counter button {
+  width:34px;
+  height:34px;
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:50%;
+  color:var(--blue);
+  font-size:20px;
+  cursor:pointer;
+}
+
+.tb-counter strong {
+  min-width:22px;
+  text-align:center;
+}
+
+.tb-budget-options {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+
+.tb-budget {
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:15px;
+  cursor:pointer;
+  background:#fff;
+  color:var(--blue);
+  text-align:center;
+}
+
+.tb-budget.selected {
+  border-color:var(--orange);
+  background:#fff5e9;
+}
+
+.tb-summary {
+  background:linear-gradient(135deg,#f4f8fb,#fff8f0);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+  margin:18px 0;
+}
+
+.tb-summary h3 { color:var(--blue); margin-top:0; }
+
+.tb-summary-item {
+  padding:10px 0;
+  border-bottom:1px solid var(--border);
+  line-height:1.7;
+}
+
+.tb-summary-item:last-child { border-bottom:0; }
+
+.tb-actions {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:22px;
+}
+
+.tb-actions .btn { min-width:130px; text-align:center; }
+
+.tb-actions button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.tb-builder label {
+  display:block;
+  color:var(--blue);
+  font-weight:700;
+  margin:12px 0;
+}
+
+.tb-builder input,
+.tb-builder textarea {
+  display:block;
+  width:100%;
+  padding:12px 14px;
+  border:1px solid #ccd7e2;
+  border-radius:10px;
+  margin-top:7px;
+  font-size:15px;
+}
+
+.tb-builder textarea { resize:vertical; }
+
+@media(max-width:900px) {
+  .tb-region-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .tb-choice-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:600px) {
+  .tb-stepper {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    row-gap:14px;
+  }
+
+  .tb-region-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tb-country-list { grid-template-columns:1fr; }
+
+  .tb-choice-grid,
+  .tb-budget-options {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .tb-builder { padding:14px; }
+
+  .tb-actions { flex-direction:column-reverse; }
+  .tb-actions .btn { width:100%; }
+}
+@media(max-width:600px) {
+  .tb-stepper {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    row-gap:14px;
+  }
+
+  .tb-region-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tb-country-list { grid-template-columns:1fr; }
+
+  .tb-choice-grid,
+  .tb-budget-options {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .tb-builder { padding:14px; }
+
+  .tb-actions { flex-direction:column-reverse; }
+  .tb-actions .btn { width:100%; }
+}
+
+/* الصق كود CSS الإضافي هنا */
+
+/* =========================================
+   ROAA TRAVELS - PREMIUM FLIGHT PAGE
+========================================= */
+
+.flight-hero {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+  background:
+    linear-gradient(110deg, rgba(8,31,52,.94), rgba(17,62,94,.72)),
+    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+}
+
+.flight-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(230,126,34,.2), transparent 35%);
+}
+
+.flight-hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.flight-eyebrow {
+  display: inline-block;
+  color: #ffbd78;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.flight-hero h1 {
+  max-width: 780px;
+  font-size: clamp(34px,5vw,58px);
+  line-height: 1.35;
+  margin: 0 0 20px;
+  color: #fff;
+}
+
+.flight-hero-content > p {
+  max-width: 680px;
+  color: rgba(255,255,255,.86);
+  font-size: 18px;
+  line-height: 2;
+  margin: 0;
+}
+
+.flight-hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.flight-hero-points span {
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.08);
+  border-radius: 30px;
+  padding: 10px 15px;
+  color: #fff;
+  font-size: 13px;
+  backdrop-filter: blur(6px);
+}
+
+/* Main section */
+
+.flight-premium-section {
+  padding-top: 55px;
+  padding-bottom: 65px;
+}
+
+.flight-intro-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.flight-small-tag {
+  display: inline-block;
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.flight-intro-heading h2 {
+  margin: 0 0 10px;
+  color: var(--blue);
+  font-size: clamp(26px,3vw,36px);
+}
+
+.flight-intro-heading p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.flight-intro-icon {
+  width: 75px;
+  height: 75px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  background: linear-gradient(135deg,#eaf3fb,#fff);
+  border: 1px solid #dce8f3;
+  color: var(--blue);
+  font-size: 35px;
+}
+
+/* Form card */
+
+.flight-premium-card {
+  background: #fff;
+  border: 1px solid #e5edf4;
+  border-radius: 24px;
+  box-shadow: 0 16px 55px rgba(17,55,86,.08);
+  overflow: hidden;
+}
+
+.flight-block {
+  padding: 30px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.flight-block:last-of-type {
+  border-bottom: none;
+}
+
+.flight-block-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.flight-step-number {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+  background: #eef5fb;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.flight-block-heading h3 {
+  color: var(--blue);
+  font-size: 20px;
+  margin: 0 0 5px;
+}
+
+.flight-block-heading p {
+  color: #8492a1;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Trip type selector */
+
+.premium-types {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px !important;
+}
+
+.premium-types .flight-type-option {
+  position: relative;
+  display: block;
+  margin: 0;
+  min-width: 0;
+}
+
+.premium-types .flight-type-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.premium-type-content {
+  min-height: 115px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  border: 1.5px solid #e3eaf0;
+  border-radius: 17px;
+  background: #fff;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.premium-type-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: #f1f6fa;
+  color: var(--blue);
+  font-size: 20px;
+}
+
+.premium-type-content strong {
+  color: #34495e;
+  font-size: 15px;
+}
+
+.premium-type-content small {
+  color: #8492a1;
+  font-size: 12px;
+}
+
+.premium-types .flight-type-option:hover .premium-type-content {
+  border-color: #a9c4da;
+  transform: translateY(-2px);
+}
+
+.premium-types .flight-type-option input:checked + .premium-type-content {
+  border-color: var(--orange);
+  background: #fffaf5;
+  box-shadow: 0 0 0 3px rgba(230,126,34,.09);
+}
+
+.premium-types .flight-type-option input:checked + .premium-type-content .premium-type-icon {
+  background: var(--orange);
+  color: #fff;
+}
+
+.premium-types .flight-type-option input:checked + .premium-type-content strong {
+  color: var(--blue);
+}
+
+/* Fields */
+
+.flight-premium-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
+
+.premium-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 9px;
+}
+
+.premium-field label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #34495e;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.premium-field label span {
+  font-size: 16px;
+}
+
+.premium-field input,
+.premium-field select,
+.premium-field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 15px;
+  border: 1px solid #dce5ed;
+  border-radius: 12px;
+  background: #fbfcfe;
+  color: #24384b;
+  font-size: 14px;
+  outline: none;
+  transition: .2s;
+}
+
+.premium-field textarea {
+  resize: vertical;
+  min-height: 105px;
+}
+
+.premium-field input:focus,
+.premium-field select:focus,
+.premium-field textarea:focus {
+  border-color: var(--orange);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(230,126,34,.10);
+}
+
+.premium-field input::placeholder,
+.premium-field textarea::placeholder {
+  color: #a0acb8;
+}
+
+.flight-full-width {
+  grid-column: 1/-1;
+}
+
+/* Multi-city */
+
+.flight-multicity-box {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px dashed #d6e2ed;
+  background: #f8fbfd;
+  border-radius: 16px;
+}
+
+.flight-hidden {
+  display: none !important;
+}
+
+/* Travelers */
+
+.flight-premium-travelers {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+}
+
+.flight-premium-counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #e4ebf1;
+  border-radius: 16px;
+  background: #fbfcfe;
+}
+
+.flight-counter-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.flight-counter-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #eef5fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+
+.flight-counter-info strong {
+  display: block;
+  color: #30475c;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.flight-counter-info small {
+  display: block;
+  color: #8492a1;
+  font-size: 11px;
+}
+
+.flight-premium-counter .flight-counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.flight-premium-counter .flight-counter-controls button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #dce5ed;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--blue);
+  font-size: 20px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.flight-premium-counter .flight-counter-controls button:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.flight-premium-counter .flight-counter-controls span {
+  min-width: 18px;
+  text-align: center;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+/* Checkboxes */
+
+.flight-premium-checkboxes {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.premium-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #fbfcfe;
+  border: 1px solid #e4ebf1;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.premium-check input {
+  position: absolute;
+  opacity: 0;
+}
+
+.premium-check-mark {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  border: 1.5px solid #cbd7e2;
+  border-radius: 6px;
+  background: #fff;
+  transition: .2s;
+}
+
+.premium-check input:checked + .premium-check-mark {
+  background: var(--orange);
+  border-color: var(--orange);
+  box-shadow: inset 0 0 0 4px #fff;
+}
+
+.premium-check strong {
+  display: block;
+  color: #34495e;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.premium-check small {
+  color: #8492a1;
+  font-size: 11px;
+}
+
+/* Submit */
+
+.flight-premium-submit-area {
+  padding: 28px 30px 32px;
+  background: #f8fafc;
+}
+
+.flight-submit-assurance {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: #788999;
+  font-size: 12px;
+}
+
+.flight-submit-assurance span {
+  font-size: 19px;
+}
+
+.flight-submit-assurance p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.premium-submit {
+  width: 100%;
+  min-height: 58px;
+  border: 0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg,#e67e22,#f19a42);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(230,126,34,.22);
+  transition: .2s;
+}
+
+.premium-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(230,126,34,.28);
+  background: linear-gradient(135deg,#d97116,#e98b30);
+}
+
+.flight-request-note {
+  text-align: center;
+  color: #8a98a6;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 15px 0 0;
+}
+
+/* Responsive */
+
+@media(max-width:900px) {
+  .flight-premium-travelers {
+    grid-template-columns: 1fr;
+  }
+
+  .flight-premium-counter {
+    padding: 16px;
+  }
+}
+
+@media(max-width:600px) {
+  .flight-hero {
+    min-height: 320px;
+  }
+
+  .flight-hero-content {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  .flight-hero h1 {
+    font-size: 32px;
+  }
+
+  .flight-hero-content > p {
+    font-size: 15px;
+  }
+
+  .flight-hero-points {
+    gap: 8px;
+  }
+
+  .flight-hero-points span {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+
+  .flight-premium-section {
+    padding-top: 35px;
+    padding-bottom: 40px;
+  }
+
+  .flight-intro-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    font-size: 27px;
+  }
+
+  .flight-block {
+    padding: 22px 17px;
+  }
+
+  .flight-block-heading {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .flight-step-number {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+
+  .flight-block-heading h3 {
+    font-size: 17px;
+  }
+
+  .flight-block-heading p {
+    font-size: 11px;
+  }
+
+  .premium-types {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .premium-types .premium-type-content {
+    min-height: 82px;
+    padding: 13px;
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: start;
+    gap: 12px;
+  }
+
+  .premium-type-content small {
+    margin-inline-start: auto;
+  }
+
+  .flight-premium-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .flight-full-width {
+    grid-column: auto;
+  }
+
+  .flight-premium-checkboxes {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .flight-premium-submit-area {
+    padding: 22px 17px;
+  }
+
+  .premium-submit {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .flight-intro-heading {
+    align-items: flex-start;
+  }
+
+  .flight-intro-heading h2 {
+    font-size: 26px;
+  }
+}
+
+/* ===== VISA DOCUMENT CHECKLIST ===== */
+
+.visa-detail-box {
+  max-width: 950px;
+  margin: 0 auto 25px;
+  padding: 32px;
+}
+
+.visa-intro-text {
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+.visa-checklist,
+.visa-custom-note {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  margin: 22px 0;
+}
+
+.visa-checklist h3,
+.visa-custom-note h3,
+.visa-important-note h3 {
+  color: var(--blue);
+  margin: 0 0 20px;
+  font-size: 21px;
+}
+
+.visa-checklist ul,
+.visa-important-note ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.visa-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  color: #405365;
+  line-height: 1.9;
+}
+
+.visa-checklist li:last-child {
+  border-bottom: none;
+}
+
+.visa-check-number {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--blue);
+  color: white;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.visa-custom-note p {
+  color: #526273;
+  line-height: 2;
+  margin: 0;
+}
+
+.visa-important-note {
+  background: #fff8ef;
+  border: 1px solid #f4d5b5;
+  border-radius: 15px;
+  padding: 22px;
+  margin: 22px 0;
+}
+
+.visa-important-note h3 {
+  color: #a85a13;
+}
+
+.visa-important-note li {
+  color: #66513e;
+  line-height: 1.9;
+  padding: 5px 0;
+}
+
+.visa-important-note li::before {
+  content: "• ";
+  color: var(--orange);
+  font-weight: bold;
+}
+
+.visa-disclaimer {
+  background: #eef4f8;
+  border-right: 4px solid var(--blue);
+  padding: 17px;
+  border-radius: 10px;
+  color: #526273;
+  line-height: 1.9;
+  margin: 25px 0;
+}
+
+html[dir="ltr"] .visa-disclaimer {
+  border-right: none;
+  border-left: 4px solid var(--blue);
+}
+
+.visa-contact-btn {
+  display: block;
+  text-align: center;
+  max-width: 380px;
+  margin: 25px auto 5px;
+}
+
+@media(max-width:600px) {
+  .visa-detail-box {
+    padding: 18px;
+  }
+
+  .visa-checklist,
+  .visa-custom-note {
+    padding: 17px;
+  }
+
+  .visa-checklist h3,
+  .visa-custom-note h3,
+  .visa-important-note h3 {
+    font-size: 18px;
+  }
+
+  .visa-checklist li {
+    gap: 9px;
+    font-size: 14px;
+  }
+
+  .visa-contact-btn {
+    max-width: 100%;
+  }
+}
+
+/* =========================================
+   COMING SOON - TRIPS & CRUISES
+========================================= */
+
+.coming-soon-scene {
+  position: relative;
+  min-height: 480px;
+  overflow: hidden;
+  border-radius: 26px;
+  padding: 65px 25px 150px;
+  text-align: center;
+  isolation: isolate;
+  margin: 15px 0 20px;
+}
+
+.trips-coming {
+  background: linear-gradient(145deg,#dff3ff,#f5faff 55%,#fff0d9);
+}
+
+.cruise-coming {
+  background: linear-gradient(180deg,#c9efff 0%,#e5f8ff 43%,#64b8dc 44%,#1877a5 100%);
+}
+
+.coming-content {
+  position: relative;
+  z-index: 5;
+  max-width: 650px;
+  margin: auto;
+}
+
+.coming-kicker {
+  display: inline-block;
+  background: rgba(255,255,255,.8);
+  color: var(--orange);
+  border: 1px solid rgba(230,130,35,.2);
+  border-radius: 30px;
+  padding: 9px 17px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.coming-content h2 {
+  color: var(--blue);
+  font-size: clamp(30px,5vw,48px);
+  margin: 20px 0 12px;
+  font-weight: 900;
+}
+
+.coming-content p {
+  color: #536879;
+  line-height: 2;
+  font-size: 16px;
+  max-width: 560px;
+  margin: 0 auto 22px;
+}
+
+.coming-soon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--orange);
+  color: white;
+  padding: 12px 27px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 8px 22px rgba(230,125,30,.25);
+}
+
+.coming-pulse {
+  width: 9px;
+  height: 9px;
+  background: white;
+  border-radius: 50%;
+  animation: comingPulse 1.3s infinite;
+}
+
+@keyframes comingPulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .35; transform: scale(.65); }
+}
+
+.coming-mini-tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.coming-mini-tags span {
+  background: rgba(255,255,255,.82);
+  color: var(--blue);
+  border: 1px solid rgba(30,70,100,.08);
+  border-radius: 25px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.coming-bottom-note {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 700;
+  margin: 20px 0 5px;
+}
+
+/* TRIPS ANIMATION */
+
+.coming-sun {
+  position: absolute;
+  top: 35px;
+  left: 9%;
+  font-size: 48px;
+  animation: sunFloat 4s ease-in-out infinite;
+}
+
+@keyframes sunFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.coming-cloud {
+  position: absolute;
+  font-size: 48px;
+  opacity: .75;
+  animation: cloudDrift 13s linear infinite;
+}
+
+.cloud-one {
+  top: 75px;
+  left: -60px;
+}
+
+.cloud-two {
+  top: 160px;
+  right: -70px;
+  animation-delay: -6s;
+}
+
+@keyframes cloudDrift {
+  from { transform: translateX(-10px); }
+  to { transform: translateX(115vw); }
+}
+
+.plane-illustration {
+  position: absolute;
+  z-index: 3;
+  top: 28px;
+  right: 13%;
+  animation: planeFly 5s ease-in-out infinite;
+}
+
+.plane-emoji {
+  display: block;
+  font-size: 62px;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 8px 8px rgba(20,60,90,.15));
+}
+
+.plane-trail {
+  position: absolute;
+  width: 95px;
+  border-top: 3px dashed rgba(35,100,140,.3);
+  top: 40px;
+  right: 52px;
+}
+
+@keyframes planeFly {
+  0%,100% { transform: translate(0,0) rotate(-4deg); }
+  50% { transform: translate(-30px,-15px) rotate(2deg); }
+}
+
+.coming-landscape {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  background: linear-gradient(0deg,#a7d8bd,#d1efdc);
+  border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+}
+
+.landscape-ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 32px;
+  background: #8bc7a5;
+}
+
+.landmark {
+  position: absolute;
+  bottom: 20px;
+  font-size: 48px;
+  animation: landmarkBounce 3s ease-in-out infinite;
+}
+
+.landmark-one { left: 16%; }
+.landmark-two { left: 46%; animation-delay: .6s; }
+.landmark-three { right: 16%; animation-delay: 1s; }
+
+@keyframes landmarkBounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* CRUISE ANIMATION */
+
+.cruise-content h2,
+.cruise-content p {
+  color: #123e5a;
+}
+
+.cruise-content .coming-kicker {
+  color: #1479a4;
+}
+
+.cruise-sky-sun {
+  position: absolute;
+  top: 35px;
+  left: 10%;
+  font-size: 48px;
+  animation: sunFloat 4s ease-in-out infinite;
+}
+
+.cruise-cloud {
+  position: absolute;
+  font-size: 43px;
+  opacity: .8;
+  animation: cloudDrift 16s linear infinite;
+}
+
+.cruise-cloud-one { top: 70px; left: -50px; }
+.cruise-cloud-two { top: 150px; right: -70px; animation-delay: -7s; }
+
+.cruise-seagull {
+  position: absolute;
+  top: 110px;
+  color: #367b9c;
+  font-size: 42px;
+  animation: birdFly 4s ease-in-out infinite;
+}
+
+.seagull-one { left: 25%; }
+.seagull-two { right: 24%; animation-delay: 1.5s; }
+
+@keyframes birdFly {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-12px) rotate(12deg); }
+}
+
+.cruise-ship-animation {
+  position: absolute;
+  z-index: 4;
+  bottom: 83px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 90px;
+  animation: shipSail 4s ease-in-out infinite;
+  filter: drop-shadow(0 10px 5px rgba(0,40,70,.2));
+}
+
+@keyframes shipSail {
+  0%,100% { transform: translate(-50%,0) rotate(-2deg); }
+  50% { transform: translate(-50%,-12px) rotate(2deg); }
+}
+
+.cruise-waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 75px;
+  overflow: hidden;
+}
+
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 100px;
+  border-radius: 42%;
+  background: rgba(255,255,255,.16);
+  animation: waveMove 8s linear infinite;
+}
+
+.wave-one { top: 12px; left: -20%; }
+.wave-two { top: 25px; left: -65%; animation-duration: 11s; }
+.wave-three { top: 38px; left: -10%; animation-duration: 14s; }
+
+@keyframes waveMove {
+  from { transform: rotate(0deg) translateX(0); }
+  to { transform: rotate(360deg) translateX(0); }
+}
+
+/* =========================================
+   HOTEL REQUEST
+========================================= */
+
+.hotel-request-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 30px;
+  margin-bottom: 25px;
+  border-radius: 20px;
+  background: linear-gradient(120deg,#eaf5ff,#fff5e9);
+}
+
+.hotel-request-kicker {
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.hotel-request-intro h2 {
+  color: var(--blue);
+  font-size: clamp(23px,3vw,32px);
+  margin: 10px 0;
+}
+
+.hotel-request-intro p {
+  color: var(--muted);
+  line-height: 1.9;
+  margin: 0;
+}
+
+.hotel-intro-icon {
+  flex-shrink: 0;
+  font-size: 75px;
+  animation: hotelFloat 3s ease-in-out infinite;
+}
+
+@keyframes hotelFloat {
+  0%,100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-10px) rotate(4deg); }
+}
+
+.hotel-request-form {
+  padding: 30px;
+}
+
+.hotel-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.hotel-form-heading > span {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  background: var(--blue);
+  color: white;
+  font-weight: 900;
+}
+
+.hotel-form-heading h3 {
+  color: var(--blue);
+  margin: 0 0 5px;
+}
+
+.hotel-form-heading p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 13px;
+}
+
+.hotel-submit-btn {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 52px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.hotel-form-message {
+  text-align: center;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+.hotel-form-footnote {
+  margin-top: 15px;
+  padding: 14px;
+  background: #f5f8fb;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+@media(max-width:600px) {
+  .coming-soon-scene {
+    min-height: 540px;
+    padding: 65px 17px 145px;
+  }
+
+  .coming-content h2 {
+    font-size: 30px;
+  }
+
+  .coming-content p {
+    font-size: 14px;
+  }
+
+  .coming-mini-tags {
+    gap: 7px;
+  }
+
+  .coming-mini-tags span {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+
+  .plane-illustration {
+    top: 12px;
+    right: 8%;
+  }
+
+  .plane-emoji {
+    font-size: 45px;
+  }
+
+  .cruise-ship-animation {
+    font-size: 70px;
+    bottom: 85px;
+  }
+
+  .hotel-request-intro {
+    padding: 22px 17px;
+  }
+
+  .hotel-intro-icon {
+    font-size: 48px;
+  }
+
+  .hotel-request-form {
+    padding: 20px 15px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .coming-soon-scene *,
+  .hotel-intro-icon {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   ROAA ADMIN PANEL - DESIGN
+========================================= */
+
+.ra-admin {
+  --ra-navy:#102d48;
+  --ra-blue:#1c496d;
+  --ra-orange:#e88a35;
+  --ra-bg:#f3f6fa;
+  --ra-line:#e5eaf0;
+  display:flex;
+  min-height:100vh;
+  background:var(--ra-bg);
+  color:#26384a;
+  font-family:Arial,sans-serif;
+}
+
+.ra-sidebar {
+  width:255px;
+  flex-shrink:0;
+  background:var(--ra-navy);
+  color:#fff;
+  padding:25px 17px;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+.ra-admin-brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:5px 8px 25px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.ra-admin-logo {
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:var(--ra-orange);
+  color:#fff;
+  font-size:25px;
+  font-weight:900;
+}
+
+.ra-admin-brand strong,
+.ra-admin-brand small {
+  display:block;
+}
+
+.ra-admin-brand strong { font-size:15px; }
+.ra-admin-brand small {
+  color:#9eb2c4;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:5px;
+}
+
+.ra-admin-user {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:22px 8px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.ra-user-avatar {
+  width:39px;
+  height:39px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#315775;
+  font-weight:bold;
+}
+
+.ra-admin-user strong,
+.ra-admin-user small { display:block; }
+
+.ra-admin-user strong { font-size:13px; }
+.ra-admin-user small {
+  color:#a9bdce;
+  font-size:11px;
+  margin-top:5px;
+}
+
+.ra-admin-nav {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-top:23px;
+}
+
+.ra-admin-nav button {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 14px;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:#c9d6e1;
+  text-align:right;
+  font-size:14px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.ra-admin-nav button span {
+  width:23px;
+  text-align:center;
+  font-size:19px;
+}
+
+.ra-admin-nav button:hover,
+.ra-admin-nav button.active {
+  background:rgba(255,255,255,.12);
+  color:#fff;
+}
+
+.ra-admin-nav button.active {
+  border-right:3px solid var(--ra-orange);
+}
+
+.ra-back-site {
+  margin-top:auto;
+  padding:16px 10px 5px;
+  color:#ffbd7c;
+  font-weight:bold;
+  font-size:13px;
+}
+
+.ra-admin-main {
+  flex:1;
+  min-width:0;
+  padding:30px clamp(16px,3vw,38px);
+}
+
+.ra-admin-topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:27px;
+}
+
+.ra-admin-kicker {
+  color:var(--ra-orange);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.ra-admin-topbar h1 {
+  color:var(--ra-navy);
+  margin:8px 0 0;
+  font-size:27px;
+}
+
+.ra-view-site {
+  border:1px solid var(--ra-line);
+  border-radius:9px;
+  background:#fff;
+  padding:11px 15px;
+  color:var(--ra-blue);
+  font-size:13px;
+  font-weight:bold;
+}
+
+.ra-admin-panel { display:none; }
+.ra-admin-panel.active { display:block; }
+
+.ra-welcome {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  background:linear-gradient(120deg,#153b5c,#275b80);
+  color:#fff;
+  border-radius:18px;
+  padding:30px;
+  margin-bottom:22px;
+  overflow:hidden;
+}
+
+.ra-welcome span {
+  color:#ffc28b;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+.ra-welcome h2 {
+  font-size:24px;
+  margin:12px 0 8px;
+}
+
+.ra-welcome p {
+  margin:0;
+  color:#d2dfeb;
+  line-height:1.8;
+  font-size:14px;
+}
+
+.ra-welcome-icon {
+  font-size:65px;
+  opacity:.9;
+  transform:rotate(-10deg);
+}
+
+.ra-stat-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.ra-stat-card {
+  background:#fff;
+  border:1px solid var(--ra-line);
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 5px 20px rgba(20,48,73,.035);
+}
+
+.ra-stat-card span,
+.ra-stat-card small { display:block; }
+
+.ra-stat-card span {
+  color:#65788b;
+  font-size:13px;
+}
+
+.ra-stat-card strong {
+  display:block;
+  color:var(--ra-navy);
+  font-size:30px;
+  margin:12px 0 8px;
+}
+
+.ra-stat-card small {
+  color:#9aa8b5;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.ra-admin-columns {
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:17px;
+  margin-bottom:18px;
+}
+
+.ra-admin-box {
+  background:#fff;
+  border:1px solid var(--ra-line);
+  border-radius:15px;
+  padding:22px;
+  margin-bottom:18px;
+  box-shadow:0 5px 20px rgba(20,48,73,.025);
+}
+
+.ra-box-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.ra-box-heading h3,
+.ra-admin-box h3 {
+  color:var(--ra-navy);
+  margin:0;
+  font-size:17px;
+}
+
+.ra-box-heading span {
+  color:#9aa8b5;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.ra-quick-actions {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+
+.ra-quick-actions button {
+  background:#f7f9fb;
+  border:1px solid var(--ra-line);
+  border-radius:12px;
+  padding:16px 10px;
+  text-align:right;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.ra-quick-actions button:hover {
+  border-color:#e8a66a;
+  background:#fff9f3;
+  transform:translateY(-2px);
+}
+
+.ra-quick-actions b {
+  display:block;
+  color:var(--ra-orange);
+  font-size:24px;
+  margin-bottom:12px;
+}
+
+.ra-quick-actions strong,
+.ra-quick-actions small { display:block; }
+
+.ra-quick-actions strong {
+  color:var(--ra-navy);
+  font-size:12px;
+  margin-bottom:7px;
+}
+
+.ra-quick-actions small {
+  color:#8a9aaa;
+  font-size:10px;
+  line-height:1.5;
+}
+
+.ra-system-row {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:12px 0;
+  border-bottom:1px solid #edf0f4;
+  font-size:12px;
+}
+
+.ra-system-row strong {
+  margin-right:auto;
+  color:#65788b;
+  font-size:11px;
+}
+
+.ra-status-dot {
+  width:8px;
+  height:8px;
+  background:#20a56b;
+  border-radius:50%;
+}
+
+.ra-status-warn { background:#e6a13c; }
+
+.ra-system-note,
+.ra-demo-warning {
+  color:#9a7a4c;
+  background:#fff8ed;
+  border:1px solid #f6e7cf;
+  border-radius:9px;
+  padding:11px 13px;
+  font-size:11px;
+  line-height:1.8;
+  margin:15px 0 0;
+}
+
+.ra-progress-line {
+  height:8px;
+  background:#edf1f5;
+  border-radius:20px;
+  overflow:hidden;
+  margin:18px 0 10px;
+}
+
+.ra-progress-line span {
+  display:block;
+  height:100%;
+  background:var(--ra-orange);
+  border-radius:20px;
+}
+
+.ra-next-box p {
+  color:#8291a0;
+  font-size:12px;
+  line-height:1.8;
+  margin-bottom:0;
+}
+
+.ra-section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.ra-section-heading h2 {
+  color:var(--ra-navy);
+  font-size:23px;
+  margin:0 0 8px;
+}
+
+.ra-section-heading p {
+  color:#8190a0;
+  font-size:13px;
+  margin:0;
+  line-height:1.7;
+}
+
+.ra-coming-label {
+  background:#fff4e8;
+  color:#b66b25;
+  padding:9px 12px;
+  border-radius:20px;
+  font-size:11px;
+  white-space:nowrap;
+}
+
+.ra-empty-state {
+  text-align:center;
+  padding:45px 15px;
+}
+
+.ra-empty-state > div {
+  font-size:40px;
+  margin-bottom:15px;
+}
+
+.ra-empty-state h3 {
+  color:var(--ra-navy);
+  font-size:17px;
+  margin:0 0 10px;
+}
+
+.ra-empty-state p {
+  color:#8a99a8;
+  font-size:12px;
+  line-height:1.9;
+  max-width:520px;
+  margin:0 auto;
+}
+
+.ra-empty-small { padding:30px 10px; }
+
+.ra-primary-btn,
+.ra-secondary-btn {
+  border:0;
+  border-radius:9px;
+  padding:12px 18px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:13px;
+}
+
+.ra-primary-btn {
+  background:var(--ra-orange);
+  color:#fff;
+}
+
+.ra-primary-btn:hover { background:#d87927; }
+
+.ra-secondary-btn {
+  background:#edf1f5;
+  color:#526578;
+}
+
+.ra-offer-form { display:none; }
+.ra-offer-form.visible { display:block; }
+
+.ra-offer-form h3 { margin-bottom:20px; }
+
+.ra-form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.ra-form-grid label {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  color:#53677a;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.ra-form-grid input,
+.ra-form-grid select,
+.ra-form-grid textarea {
+  width:100%;
+  border:1px solid #dce4eb;
+  border-radius:9px;
+  padding:12px;
+  background:#fff;
+  color:#26384a;
+  font:inherit;
+  font-weight:normal;
+}
+
+.ra-form-grid input:focus,
+.ra-form-grid select:focus,
+.ra-form-grid textarea:focus {
+  outline:0;
+  border-color:var(--ra-orange);
+}
+
+.ra-form-full { grid-column:1/-1; }
+
+.ra-form-actions {
+  display:flex;
+  gap:10px;
+  margin-top:18px;
+}
+
+.ra-offer-list {
+  display:flex;
+  flex-direction:column;
+}
+
+.ra-offer-item {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:15px 0;
+  border-bottom:1px solid #edf0f4;
+}
+
+.ra-offer-item:last-child { border-bottom:0; }
+
+.ra-offer-symbol {
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  border-radius:11px;
+  background:#fff4e8;
+  color:var(--ra-orange);
+  font-size:20px;
+}
+
+.ra-offer-info { flex:1; min-width:0; }
+
+.ra-offer-info strong,
+.ra-offer-info span,
+.ra-offer-info small { display:block; }
+
+.ra-offer-info strong {
+  color:var(--ra-navy);
+  font-size:13px;
+  margin-bottom:5px;
+}
+
+.ra-offer-info span,
+.ra-offer-info small {
+  color:#8b99a7;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.ra-delete-offer {
+  border:1px solid #f1d6d6;
+  color:#bd5555;
+  background:#fff8f8;
+  border-radius:8px;
+  padding:8px 11px;
+  cursor:pointer;
+  font-size:11px;
+}
+
+.ra-employee-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+
+.ra-employee-card {
+  background:#fff;
+  border:1px solid var(--ra-line);
+  border-radius:14px;
+  padding:22px 12px;
+  text-align:center;
+}
+
+.ra-employee-card > div {
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#eaf1f7;
+  color:var(--ra-blue);
+  font-size:21px;
+  font-weight:bold;
+  margin:0 auto 13px;
+}
+
+.ra-employee-card strong,
+.ra-employee-card span,
+.ra-employee-card small { display:block; }
+
+.ra-employee-card strong {
+  color:var(--ra-navy);
+  font-size:15px;
+}
+
+.ra-employee-card span {
+  color:#718294;
+  font-size:11px;
+  margin:8px 0;
+}
+
+.ra-employee-card small {
+  color:var(--ra-orange);
+  font-size:10px;
+}
+
+.ra-content-row {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:16px 0;
+  border-bottom:1px solid #edf0f4;
+  font-size:12px;
+}
+
+.ra-content-row:last-child { border-bottom:0; }
+
+.ra-content-row strong { color:var(--ra-navy); }
+.ra-content-row span { color:#8493a2; }
+
+.ra-admin-footer {
+  text-align:center;
+  color:#a0acb8;
+  font-size:10px;
+  letter-spacing:1px;
+  padding:20px 0 5px;
+}
+
+@media(max-width:1100px) {
+  .ra-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .ra-employee-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:800px) {
+  .ra-admin { display:block; }
+  .ra-sidebar {
+    width:100%;
+    min-height:auto;
+    padding:13px;
+  }
+  .ra-admin-brand { padding:4px 5px 12px; }
+  .ra-admin-user { display:none; }
+  .ra-admin-nav {
+    flex-direction:row;
+    overflow-x:auto;
+    margin-top:12px;
+    padding-bottom:5px;
+  }
+  .ra-admin-nav button {
+    flex-shrink:0;
+    padding:10px 12px;
+    font-size:12px;
+  }
+  .ra-admin-nav button.active {
+    border-right:0;
+    border-bottom:3px solid var(--ra-orange);
+  }
+  .ra-back-site {
+    margin-top:5px;
+    padding:10px 5px 2px;
+  }
+  .ra-admin-main { padding:20px 14px; }
+  .ra-admin-columns { grid-template-columns:1fr; }
+}
+
+@media(max-width:550px) {
+  .ra-stat-grid { grid-template-columns:1fr 1fr; gap:9px; }
+  .ra-stat-card { padding:14px; }
+  .ra-stat-card strong { font-size:25px; }
+  .ra-welcome { padding:22px 17px; }
+  .ra-welcome h2 { font-size:19px; }
+  .ra-welcome-icon { font-size:43px; }
+  .ra-quick-actions { grid-template-columns:1fr; }
+  .ra-form-grid { grid-template-columns:1fr; }
+  .ra-form-full { grid-column:auto; }
+  .ra-section-heading { align-items:flex-start; flex-direction:column; }
+  .ra-employee-grid { grid-template-columns:1fr 1fr; }
+  .ra-content-row { flex-direction:column; gap:6px; }
+  .ra-view-site { font-size:11px; padding:9px; }
+  .ra-admin-topbar h1 { font-size:22px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- الشريط العلوي -->
+<div class="topbar">
+  <div>
+    <a href="mailto:roaatravels@gmail.com">✉ roaatravels@gmail.com</a>
+  </div>
+
+  <div class="topbar-right">
+    <a href="https://wa.me/201069999723">☎ 01069999723</a>
+    <button class="lang-btn" id="langBtn">English</button>
+  </div>
+</div>
+
+<!-- الهيدر -->
+<header class="header">
+  <div class="brand">
+    <img src="images/Logo.png" alt="Roaa Travels Logo">
+
+    <div class="brand-text">
+      <h1>ROAA TRAVELS</h1>
+      <p data-t="tagline">ودمتم مسافرين</p>
+    </div>
+  </div>
+</header>
+
+<!-- القائمة -->
+<nav class="nav" id="navbar">
+  <a href="#/" data-route="/" data-t="nav_home">الرئيسية</a>
+  <a href="#/visas" data-route="/visas" data-t="nav_visas">التأشيرات</a>
+  <a href="#/flights" data-route="/flights" data-t="nav_flights">تذاكر الطيران</a>
+  <a href="#/plan-trip" data-route="/plan-trip" data-t="nav_plan_trip">خطط رحلتك</a>
+  <a href="#/trips" data-route="/trips" data-t="nav_trips">الرحلات الخارجية</a>
+  <a href="#/cruises" data-route="/cruises" data-t="nav_cruises">الكروز</a>
+  <a href="#/hotels" data-route="/hotels" data-t="nav_hotels">الفنادق</a>
+  <a href="#/team" data-route="/team" data-t="nav_team">فريق العمل</a>
+  <a href="#/about" data-route="/about" data-t="nav_about">من نحن</a>
+  <a href="#/contact" data-route="/contact" data-t="nav_contact">تواصل معنا</a>
+</nav>
+
+<!-- المحتوى الذي يتغير حسب الصفحة -->
+<main id="app"></main>
+
+<!-- الفوتر -->
+<footer class="footer">
+  <div class="footer-grid">
+
+    <div>
+      <h3>ROAA TRAVELS</h3>
+      <p data-t="footer_desc">
+        شركتك للسفر والسياحة، نقدم خدمات التأشيرات وحجز الطيران والرحلات والفنادق.
+      </p>
+    </div>
+
+    <div>
+      <h3 data-t="footer_links">روابط سريعة</h3>
+
+      <div class="footer-links">
+        <a href="#/visas" data-t="nav_visas">التأشيرات</a>
+        <a href="#/flights" data-route="/flights" data-t="nav_flights">تذاكر الطيران</a>
+        <a href="#/plan-trip" data-t="nav_plan_trip">خطط رحلتك</a>
+        <a href="#/trips" data-t="nav_trips">الرحلات الخارجية</a>
+        <a href="#/team" data-t="nav_team">فريق العمل</a>
+      </div>
+    </div>
+
+    <div>
+      <h3 data-t="footer_contact">تواصل معنا</h3>
+      <p>📧 roaatravels@gmail.com</p>
+      <p>📱 01069999723</p>
+      <a href="https://wa.me/201069999723" data-t="footer_whatsapp">
+        تواصل عبر واتساب
+      </a>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    Roaa Travels © 2026 -
+    <span data-t="rights">جميع الحقوق محفوظة</span>
+  </div>
+</footer>
+
+<a
+  class="whatsapp"
+  id="floatingWhatsApp"
+  href="https://wa.me/201069999723"
+  target="_blank"
+  rel="noopener"
+  data-t="wa_btn">
+  واتساب
+</a>
+
+<script>
+
+/* =========================================
+   إعدادات عامة
+========================================= */
+
+const WHATSAPP = "201069999723";
+
+/*
+  رابط Google Apps Script الحالي
+  الخاص بنموذج الاستفسار.
+*/
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyW7sTZQBoigXapEm-ZtV09-5YsK-mkX1bo23-k0ap7M7ZZM9U42sLpWs0AJ_XMPwEWdA/exec";
+
+let lang = localStorage.getItem("roaa_lang") || "ar";
+
+/* =========================================
+   الترجمة
+========================================= */
+
+const translations = {
+
+ar: {
+  tagline:"ودمتم مسافرين",
+
+  nav_home:"الرئيسية",
+  nav_visas:"التأشيرات",
+  nav_flights:"تذاكر الطيران",
+  nav_plan_trip:"خطط رحلتك",
+  nav_trips:"الرحلات الخارجية",
+  nav_cruises:"الكروز",
+  nav_hotels:"الفنادق",
+  nav_team:"فريق العمل",
+  nav_about:"من نحن",
+  nav_contact:"تواصل معنا",
+
+  footer_desc:"شركتك للسفر والسياحة، نقدم خدمات التأشيرات وحجز الطيران والرحلات والفنادق.",
+  footer_links:"روابط سريعة",
+  footer_contact:"تواصل معنا",
+  footer_whatsapp:"تواصل عبر واتساب",
+  rights:"جميع الحقوق محفوظة",
+  wa_btn:"واتساب",
+
+  home_title:"رحلتك تبدأ من هنا",
+  home_sub:"نساعدك في التخطيط لرحلتك، استخراج التأشيرات، حجز الطيران وتنظيم تجارب سياحية مميزة.",
+  explore:"اكتشف خدماتنا",
+  ask:"اطلب استفسارك",
+
+  services_title:"خدماتنا",
+  services_sub:"كل خدمات السفر والسياحة في مكان واحد",
+
+  visa_desc:"خدمات تجهيز ملفات التأشيرات ومساعدتك في إجراءات التقديم.",
+  flight_desc:"حجز تذاكر الطيران واختيار الرحلات المناسبة.",
+  trip_desc:"برامج سياحية خارجية مصممة حسب احتياجاتك.",
+  cruise_desc:"اكتشف الرحلات البحرية ومسارات الكروز المميزة.",
+  hotel_desc:"ساعدك في اختيار وحجز الفنادق المناسبة لرحلتك.",
+  team_desc:"تعرف على فريق Roaa Travels.",
+  about_desc:"تعرف على الشركة ورؤيتنا وخدماتنا.",
+  contact_desc:"تواصل معنا واستفسر عن خدماتنا.",
+  more:"اعرف المزيد",
+
+  why_title:"لماذا Roaa Travels؟",
+  why1:"خدمات متنوعة",
+  why1d:"نوفر مجموعة من خدمات السفر في مكان واحد.",
+  why2:"اهتمام بالعميل",
+  why2d:"نساعدك ونجيب على استفساراتك خلال رحلتك.",
+  why3:"خطط مرنة",
+  why3d:"نساعدك في اختيار الخيارات المناسبة لاحتياجاتك.",
+  why4:"تجربة سفر",
+  why4d:"هدفنا تسهيل التخطيط لرحلتك.",
+
+  visa_title:"خدمات التأشيرات",
+  visa_intro:"نساعدك في تجهيز ملفات التأشيرات والتعرف على الإجراءات والمتطلبات حسب وجهتك.",
+
+  visa_schengen:"تأشيرة شنغن",
+  visa_schengen_desc:"مساعدة في تجهيز ملف السفر لدول منطقة شنغن.",
+
+  visa_usa:"تأشيرة الولايات المتحدة",
+  visa_usa_desc:"معلومات ومساعدة في تجهيز متطلبات التقديم.",
+
+  visa_uae:"تأشيرة الإمارات",
+  visa_uae_desc:"مساعدة في طلبات التأشيرات السياحية للإمارات.",
+
+  visa_th:"تأشيرة تايلاند",
+  visa_th_desc:"معلومات ومساعدة بخصوص متطلبات السفر إلى تايلاند.",
+
+  visa_note:"متطلبات التأشيرات تختلف حسب الجنسية والوجهة وتاريخ السفر. خدماتنا استشارية ومساعدة في تجهيز الإجراءات ولا تمثل ضمانًا للحصول على التأشيرة.",
+
+  flight_title:"تذاكر الطيران",
+  flight_intro:"نساعدك في طلب وحجز رحلات الطيران حسب الوجهة والتاريخ وعدد المسافرين.",
+
+  trips_title:"الرحلات الخارجية",
+  trips_intro:"خطط لرحلتك القادمة مع برامج سياحية مصممة حسب اهتماماتك وميزانيتك.",
+
+  cruise_title:"الرحلات البحرية",
+  cruise_intro:"اكتشف عالم الكروز والرحلات البحرية، واستفسر عن المسارات والتواريخ المتاحة.",
+
+  hotels_title:"حجز الفنادق",
+  hotels_intro:"نساعدك في البحث عن الفنادق المناسبة لوجهتك وميزانيتك وعدد الليالي.",
+
+  team_title:"فريق Roaa Travels",
+  team_intro:"فريقنا يعمل على مساعدتك في خدمات السفر والاستفسارات.",
+  team_placeholder:"صورة الموظف",
+  employee_name:"اسم الموظف",
+  employee_job:"المسمى الوظيفي",
+
+  about_title:"من نحن",
+  about_intro:"Roaa Travels شركة متخصصة في الاستشارات السياحية ومساعدة العملاء في خدمات السفر.",
+
+  vision:"رؤيتنا",
+  vision_desc:"نسعى لتقديم تجربة سفر سهلة ومنظمة ومساعدة عملائنا في التخطيط لرحلاتهم.",
+
+  mission:"رسالتنا",
+  mission_desc:"تقديم خدمات السفر والاستشارات باهتمام ووضوح ومهنية.",
+
+  location_title:"موقع الشركة",
+  location_placeholder:"ضع عنوان الشركة ورابط Google Maps هنا",
+
+  contact_title:"تواصل معنا",
+  contact_intro:"يسعدنا استقبال استفساراتكم عن خدماتنا.",
+
+  name:"الاسم",
+  phone:"رقم الواتساب",
+  email:"الإيميل",
+  service:"الخدمة المطلوبة",
+  destination:"الدولة أو الوجهة",
+  travelers:"عدد المسافرين",
+  details:"تفاصيل الطلب",
+  choose:"اختر الخدمة",
+
+  submit:"إرسال الاستفسار",
+  sending:"جاري الإرسال...",
+  sent:"تم إرسال الطلب. سنتواصل معك قريبًا.",
+  error:"تعذر إرسال الطلب. يرجى التواصل عبر واتساب.",
+
+  visa_option:"تأشيرات",
+  flight_option:"تذاكر الطيران",
+  trip_option:"رحلة خارجية",
+  cruise_option:"رحلة بحرية",
+  hotel_option:"حجز فندق",
+  other_option:"أخرى",
+
+  whatsapp_inquiry:"استفسر عبر واتساب",
+
+  contact_email:"البريد الإلكتروني",
+  contact_phone:"الهاتف والواتساب",
+  contact_address:"عنوان الشركة",
+  working_hours:"مواعيد العمل",
+
+  address_placeholder:"أضف عنوان المكتب هنا",
+  hours_placeholder:"أضف مواعيد العمل هنا",
+
+  country_details:"تفاصيل الخدمة",
+
+  steps_title:"كيف نساعدك؟",
+  step1:"تواصل معنا وحدد الخدمة المطلوبة.",
+  step2:"شاركنا تفاصيل طلبك ووجهتك.",
+  step3:"نراجع طلبك ونتواصل معك بالخيارات المتاحة.",
+
+  faq_title:"أسئلة شائعة",
+
+  faq1:"هل ضمان الحصول على التأشيرة متاح؟",
+  faq1a:"لا يمكن ضمان إصدار التأشيرة. القرار النهائي يرجع إلى السفارة أو الجهة المختصة.",
+
+  faq2:"كيف أطلب خدمة؟",
+  faq2a:"يمكنك إرسال نموذج الاستفسار أو التواصل معنا عبر واتساب.",
+
+  faq3:"هل يمكن تصميم رحلة خاصة؟",
+  faq3a:"نعم، يمكنك إرسال الوجهة والميزانية والتواريخ المقترحة لبحث الخيارات."
+},
+
+en: {
+  tagline:"Wishing you happy travels",
+
+  nav_home:"Home",
+  nav_visas:"Visas",
+  nav_flights:"Flight Tickets",
+  nav_plan_trip:"Build Your Dream Trip",
+  nav_trips:"International Trips",
+  nav_cruises:"Cruises",
+  nav_hotels:"Hotels",
+  nav_team:"Our Team",
+  nav_about:"About Us",
+  nav_contact:"Contact",
+
+  footer_desc:"Your travel partner for visa assistance, flights, trips and hotel services.",
+  footer_links:"Quick Links",
+  footer_contact:"Contact Us",
+  footer_whatsapp:"Contact via WhatsApp",
+  rights:"All rights reserved",
+  wa_btn:"WhatsApp",
+
+  home_title:"Your Journey Starts Here",
+  home_sub:"We help you plan your journey, prepare visa applications, book flights and organize memorable travel experiences.",
+  explore:"Explore Our Services",
+  ask:"Send an Inquiry",
+
+  services_title:"Our Services",
+  services_sub:"Travel services in one place",
+
+  visa_desc:"Visa file preparation assistance and application guidance.",
+  flight_desc:"Flight booking assistance and suitable travel options.",
+  trip_desc:"International travel plans tailored to your needs.",
+  cruise_desc:"Discover cruise trips and exciting itineraries.",
+  hotel_desc:"Assistance finding suitable hotels for your trip.",
+  team_desc:"Meet the Roaa Travels team.",
+  about_desc:"Learn about our company, vision and services.",
+  contact_desc:"Contact us and ask about our services.",
+  more:"Learn More",
+
+  why_title:"Why Roaa Travels?",
+  why1:"Variety of Services",
+  why1d:"Travel services in one place.",
+  why2:"Customer Care",
+  why2d:"We assist and answer your travel inquiries.",
+  why3:"Flexible Planning",
+  why3d:"Options based on your needs.",
+  why4:"Travel Experience",
+  why4d:"We aim to make planning easier.",
+
+  visa_title:"Visa Services",
+  visa_intro:"We assist with visa file preparation and understanding application requirements.",
+
+  visa_schengen:"Schengen Visa",
+  visa_schengen_desc:"Assistance preparing your travel application file for Schengen countries.",
+
+  visa_usa:"United States Visa",
+  visa_usa_desc:"Information and assistance preparing application requirements.",
+
+  visa_uae:"UAE Visa",
+  visa_uae_desc:"Assistance with tourist visa inquiries for the UAE.",
+
+  visa_th:"Thailand Visa",
+  visa_th_desc:"Information and assistance regarding travel requirements for Thailand.",
+
+  visa_note:"Visa requirements vary by nationality, destination and travel dates. Our services provide assistance and do not guarantee visa approval.",
+
+  flight_title:"Flight Tickets",
+  flight_intro:"We assist with flight requests and booking based on destination, dates and travelers.",
+
+  trips_title:"International Trips",
+  trips_intro:"Plan your next trip with travel programs tailored to your interests and budget.",
+
+  cruise_title:"Cruise Trips",
+  cruise_intro:"Explore cruise travel and ask about itineraries and available dates.",
+
+  hotels_title:"Hotel Reservations",
+  hotels_intro:"We help find hotels based on destination, budget and length of stay.",
+
+  team_title:"Roaa Travels Team",
+  team_intro:"Our team is here to assist with travel services and inquiries.",
+  team_placeholder:"Employee Photo",
+  employee_name:"Employee Name",
+  employee_job:"Job Title",
+
+  about_title:"About Us",
+  about_intro:"Roaa Travels specializes in travel consulting and helping customers with travel services.",
+
+  vision:"Our Vision",
+  vision_desc:"We aim to provide an easy, organized travel experience and help customers plan their trips.",
+
+  mission:"Our Mission",
+  mission_desc:"Providing travel assistance and consulting with care, clarity and professionalism.",
+
+  location_title:"Our Location",
+  location_placeholder:"Add your company address and Google Maps link here",
+
+  contact_title:"Contact Us",
+  contact_intro:"We are happy to receive your inquiries.",
+
+  name:"Name",
+  phone:"WhatsApp Number",
+  email:"Email",
+  service:"Service Needed",
+  destination:"Country or Destination",
+  travelers:"Number of Travelers",
+  details:"Request Details",
+  choose:"Choose a service",
+
+  submit:"Send Inquiry",
+  sending:"Sending...",
+  sent:"Inquiry sent. We will contact you soon.",
+  error:"Unable to send. Please contact us via WhatsApp.",
+
+  visa_option:"Visa Services",
+  flight_option:"Flight Tickets",
+  trip_option:"International Trip",
+  cruise_option:"Cruise",
+  hotel_option:"Hotel Booking",
+  other_option:"Other",
+
+  whatsapp_inquiry:"Ask via WhatsApp",
+
+  contact_email:"Email",
+  contact_phone:"Phone & WhatsApp",
+  contact_address:"Company Address",
+  working_hours:"Working Hours",
+
+  address_placeholder:"Add your office address here",
+  hours_placeholder:"Add working hours here",
+
+  country_details:"Service Details",
+
+  steps_title:"How We Help",
+  step1:"Contact us and choose your service.",
+  step2:"Share your destination and request details.",
+  step3:"We review your request and contact you with options.",
+
+  faq_title:"Frequently Asked Questions",
+
+  faq1:"Can a visa be guaranteed?",
+  faq1a:"Visa approval cannot be guaranteed. The final decision belongs to the embassy or authority.",
+
+  faq2:"How can I request a service?",
+  faq2a:"Send the inquiry form or contact us via WhatsApp.",
+
+  faq3:"Can I request a custom trip?",
+  faq3a:"Yes, send your destination, budget and suggested dates."
+}
+};
+/* =========================================
+   Helpers
+========================================= */
+
+function t(key) {
+  return translations[lang][key] || key;
+}
+
+function setLanguage(newLang) {
+  lang = newLang;
+  localStorage.setItem("roaa_lang", lang);
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const key = el.getAttribute("data-t");
+
+    if (translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+
+  document.getElementById("langBtn").textContent =
+    lang === "ar" ? "English" : "العربية";
+
+  renderPage();
+}
+
+document.getElementById("langBtn").addEventListener("click", () => {
+  setLanguage(lang === "ar" ? "en" : "ar");
+});
+
+function waLink(message) {
+  return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message);
+}
+
+function pageBanner(title, intro) {
+  return `
+    <section class="page-banner">
+      <h2>${title}</h2>
+      <p>${intro}</p>
+    </section>
+  `;
+}
+
+function card(image, icon, title, description, link, buttonText) {
+  return `
+    <div class="card">
+      ${image ? `<img src="${image}" alt="${title}" loading="lazy">` : ""}
+
+      <div class="card-body">
+        ${icon ? `<div style="font-size:35px;margin-bottom:10px">${icon}</div>` : ""}
+
+        <h3>${title}</h3>
+        <p>${description}</p>
+
+        <a class="btn" href="${link}">
+          ${buttonText || t("more")}
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+function feature(icon, title, desc) {
+  return `
+    <div class="feature">
+      <span>${icon}</span>
+      <h3>${title}</h3>
+      <p>${desc}</p>
+    </div>
+  `;
+}
+
+function inquiryButton(service) {
+  const message = lang === "ar"
+    ? "السلام عليكم، أريد الاستفسار عن " + service + " من Roaa Travels."
+    : "Hello, I would like to inquire about " + service + " from Roaa Travels.";
+
+  return `
+    <a class="btn" target="_blank" href="${waLink(message)}">
+      ${t("whatsapp_inquiry")}
+    </a>
+  `;
+}
+
+function inquiryForm() {
+  return `
+    <section class="section container">
+      <div class="section-title">
+        <h2>${t("ask")}</h2>
+      </div>
+
+      <form id="inquiryForm" class="form-box">
+        <div class="form-grid">
+
+          <label>
+            ${t("name")} *
+            <input name="name" required>
+          </label>
+
+          <label>
+            ${t("phone")} *
+            <input name="phone" type="tel" required>
+          </label>
+
+          <label>
+            ${t("email")}
+            <input name="email" type="email">
+          </label>
+
+          <label>
+            ${t("service")} *
+            <select name="service" required>
+              <option value="">${t("choose")}</option>
+              <option>${t("visa_option")}</option>
+              <option>${t("flight_option")}</option>
+              <option>${t("trip_option")}</option>
+              <option>${t("cruise_option")}</option>
+              <option>${t("hotel_option")}</option>
+              <option>${t("other_option")}</option>
+            </select>
+          </label>
+
+          <label>
+            ${t("destination")}
+            <input name="destination">
+          </label>
+
+          <label>
+            ${t("travelers")}
+            <input name="people" type="number" min="1">
+          </label>
+
+          <label class="full">
+            ${t("details")}
+            <textarea name="details" rows="4"></textarea>
+          </label>
+
+          <button class="btn" type="submit">${t("submit")}</button>
+
+        </div>
+
+        <p id="formMessage"></p>
+      </form>
+    </section>
+  `;
+}
+
+function cta() {
+  return `
+    <div class="container">
+      <section class="cta">
+        <h2>${t("ask")}</h2>
+        <p>${t("contact_intro")}</p>
+        ${inquiryButton(t("services_title"))}
+      </section>
+    </div>
+  `;
+}
+
+function faqSection() {
+  return `
+    <section class="section container">
+      <div class="section-title">
+        <h2>${t("faq_title")}</h2>
+      </div>
+
+      <div class="content-box">
+        <h3>${t("faq1")}</h3>
+        <p>${t("faq1a")}</p>
+
+        <h3>${t("faq2")}</h3>
+        <p>${t("faq2a")}</p>
+
+        <h3>${t("faq3")}</h3>
+        <p>${t("faq3a")}</p>
+      </div>
+    </section>
+  `;
+}
+
+/* =========================================
+   الصفحات
+========================================= */
+
+function homePage() {
+  return `
+    <div class="container">
+      <section class="hero">
+        <div class="hero-content">
+          <h2>${t("home_title")}</h2>
+          <p>${t("home_sub")}</p>
+
+          <a class="btn" href="#/visas">${t("explore")}</a>
+
+          <a class="btn btn-outline" href="#/contact">
+            ${t("ask")}
+          </a>
+
+          <a class="btn" href="#/plan-trip">
+            ${lang === "ar" ? "✨ صمّم رحلة أحلامك" : "✨ Build Your Dream Trip"}
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <section class="section container">
+      <div class="section-title">
+        <h2>${t("services_title")}</h2>
+        <p>${t("services_sub")}</p>
+      </div>
+
+      <div class="grid">
+        ${card(
+          "https://images.unsplash.com/photo-1519904981063-b0cf448d479e?auto=format&fit=crop&w=800&q=80",
+          "🛂",
+          t("nav_visas"),
+          t("visa_desc"),
+          "#/visas"
+        )}
+
+        ${card(
+          "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80",
+          "✈️",
+          t("nav_flights"),
+          t("flight_desc"),
+          "#/flights"
+        )}
+
+        ${card(
+          "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+          "🌍",
+          t("nav_trips"),
+          t("trip_desc"),
+          "#/trips"
+        )}
+
+        ${card(
+          "https://images.unsplash.com/photo-1548574505-12caf6b77b22?auto=format&fit=crop&w=800&q=80",
+          "🚢",
+          t("nav_cruises"),
+          t("cruise_desc"),
+          "#/cruises"
+        )}
+
+        ${card(
+          "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+          "🏨",
+          t("nav_hotels"),
+          t("hotel_desc"),
+          "#/hotels"
+        )}
+
+        ${card(
+          "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80",
+          "👥",
+          t("nav_team"),
+          t("team_desc"),
+          "#/team"
+        )}
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-title">
+        <h2>${t("why_title")}</h2>
+      </div>
+
+      <div class="features">
+        ${feature("🌐",t("why1"),t("why1d"))}
+        ${feature("🤝",t("why2"),t("why2d"))}
+        ${feature("🧳",t("why3"),t("why3d"))}
+        ${feature("✈️",t("why4"),t("why4d"))}
+      </div>
+    </section>
+
+    ${cta()}
+  `;
+}
+
+/* =========================================
+   دول التأشيرات الإضافية
+========================================= */
+
+const additionalVisaCountries = [
+  {flag:"🇮🇳",route:"visa-india",ar:"تأشيرة الهند",en:"India Visa"},
+  {flag:"🇧🇷",route:"visa-brazil",ar:"تأشيرة البرازيل",en:"Brazil Visa"},
+  {flag:"🇨🇦",route:"visa-canada",ar:"تأشيرة كندا",en:"Canada Visa"},
+  {flag:"🇬🇧",route:"visa-uk",ar:"تأشيرة المملكة المتحدة",en:"UK Visa"},
+  {flag:"🇨🇳",route:"visa-china",ar:"تأشيرة الصين",en:"China Visa"},
+  {flag:"🇯🇵",route:"visa-japan",ar:"تأشيرة اليابان",en:"Japan Visa"},
+  {flag:"🇦🇿",route:"visa-azerbaijan",ar:"تأشيرة أذربيجان",en:"Azerbaijan Visa"},
+  {flag:"🇹🇷",route:"visa-turkey",ar:"تأشيرة تركيا",en:"Turkey Visa"}
+];
+
+// Add bilingual labels for new visa destinations.
+additionalVisaCountries.forEach(country => {
+  translations.ar[country.route + "_title"] = country.ar;
+  translations.en[country.route + "_title"] = country.en;
+
+  translations.ar[country.route + "_desc"] =
+    "معلومات ومساعدة في تجهيز طلب التأشيرة ومتطلبات السفر.";
+
+  translations.en[country.route + "_desc"] =
+    "Visa application guidance and travel-requirement assistance.";
+});
+
+function visasPage() {
+  return `
+    ${pageBanner(t("visa_title"),t("visa_intro"))}
+
+    <section class="section container">
+      <div class="country-grid">
+
+        ${[
+          {
+            flag:"🇪🇺",
+            route:"visa-schengen",
+            title:t("visa_schengen"),
+            desc:t("visa_schengen_desc")
+          },
+          {
+            flag:"🇺🇸",
+            route:"visa-usa",
+            title:t("visa_usa"),
+            desc:t("visa_usa_desc")
+          },
+          {
+            flag:"🇦🇪",
+            route:"visa-uae",
+            title:t("visa_uae"),
+            desc:t("visa_uae_desc")
+          },
+          {
+            flag:"🇹🇭",
+            route:"visa-thailand",
+            title:t("visa_th"),
+            desc:t("visa_th_desc")
+          },
+
+          ...additionalVisaCountries.map(c => ({
+            flag:c.flag,
+            route:c.route,
+            title:lang === "ar" ? c.ar : c.en,
+            desc:lang === "ar"
+              ? "معلومات ومساعدة في تجهيز طلب التأشيرة ومتطلبات السفر."
+              : "Visa application guidance and travel-requirement assistance."
+          }))
+        ].map(c => `
+          <div class="country-card">
+            <div class="flag">${c.flag}</div>
+
+            <div>
+              <h3>${c.title}</h3>
+              <p>${c.desc}</p>
+
+              <a href="#/${c.route}">
+                ${t("more")} ←
+              </a>
+            </div>
+          </div>
+        `).join("")}
+
+      </div>
+
+      <div class="content-box" style="margin-top:25px">
+        <h3>${t("steps_title")}</h3>
+
+        <ol>
+          <li>${t("step1")}</li>
+          <li>${t("step2")}</li>
+          <li>${t("step3")}</li>
+        </ol>
+
+        <p>${t("visa_note")}</p>
+
+        ${inquiryButton(t("visa_title"))}
+      </div>
+    </section>
+
+    ${faqSection()}
+    ${inquiryForm()}
+  `;
+}
+/* =========================================
+   تفاصيل التأشيرات
+========================================= */
+
+
+/* =========================================
+   بيانات التأشيرات والأوراق المطلوبة
+========================================= */
+
+const visaDetails = {
+  "visa-schengen": {
+    flag: "🇪🇺",
+    title: "visa_schengen",
+    desc: "visa_schengen_desc",
+    documents: [
+      { ar: "جواز سفر ساري لمدة لا تقل عن 6 أشهر.", en: "Passport valid for at least 6 months." },
+      { ar: "صورة شخصية حديثة مقاس 3.5 × 4.5 سم، بخلفية بيضاء.", en: "Recent 3.5 × 4.5 cm photo with a white background." },
+      { ar: "كشف حساب بنكي عن آخر 6 أشهر باللغة الإنجليزية.", en: "Bank statement for the last 6 months in English." },
+      { ar: "خطاب HR من جهة العمل، أو سجل تجاري وبطاقة ضريبية لأصحاب الأعمال.", en: "HR letter from employer, or commercial register and tax card for business owners." },
+      { ar: "شهادة تحركات.", en: "Movement certificate." },
+      { ar: "قيد عائلي.", en: "Family registration certificate." },
+      { ar: "للأطفال: شهادات الميلاد والقيد المدرسي.", en: "For children: birth certificates and school enrollment certificate." },
+      { ar: "في حالة وجود ممتلكات: نسخة من عقد الملكية، وفي حالة وجود سيارة: صورة من رخصة السيارة.", en: "If applicable: property ownership contract; for a car, a copy of the vehicle license." }
+    ],
+    notes: [
+      { ar: "جميع المستندات يجب ترجمتها لدى أحد مكاتب الترجمة المعتمدة من السفارات الأوروبية.", en: "All documents must be translated by a translation office accredited by the European embassies." }
+    ]
+  },
+
+  "visa-usa": {
+    flag: "🇺🇸",
+    title: "visa_usa",
+    desc: "visa_usa_desc",
+    documents: [
+      { ar: "جواز سفر ساري لمدة لا تقل عن 6 أشهر.", en: "Passport valid for at least 6 months." },
+      { ar: "صورة شخصية حديثة مقاس 5 × 5 سم، بخلفية بيضاء.", en: "Recent 5 × 5 cm photo with a white background." },
+      { ar: "فيش جنائي حديث.", en: "Recent police clearance certificate." },
+      { ar: "كشف حساب بنكي عن آخر 6 أشهر باللغة الإنجليزية.", en: "Bank statement for the last 6 months in English." },
+      { ar: "خطاب HR من جهة العمل، أو سجل تجاري وبطاقة ضريبية لأصحاب الأعمال.", en: "HR letter from employer, or commercial register and tax card for business owners." }
+    ],
+    notes: []
+  },
+
+  "visa-brazil": {
+    flag: "🇧🇷",
+    title: "visa-brazil_title",
+    desc: "visa-brazil_desc",
+    documents: [
+      { ar: "جواز سفر ساري لمدة لا تقل عن 6 أشهر.", en: "Passport valid for at least 6 months." },
+      { ar: "صورة شخصية حديثة مقاس 4 × 6 سم، بخلفية بيضاء.", en: "Recent 4 × 6 cm photo with a white background." },
+      { ar: "كشف حساب بنكي عن آخر 6 أشهر باللغة الإنجليزية، ويتم توثيقه من البنك المركزي.", en: "Bank statement for the last 6 months in English, authenticated by the Central Bank." },
+      { ar: "خطاب HR، أو سجل تجاري يتم توثيقه من الغرفة التجارية، بالإضافة إلى البطاقة الضريبية لأصحاب الأعمال.", en: "HR letter, or commercial register authenticated by the Chamber of Commerce, plus tax card for business owners." },
+      { ar: "قيد عائلي.", en: "Family registration certificate." },
+      { ar: "للأطفال: شهادات الميلاد والقيد المدرسي.", en: "For children: birth certificates and school enrollment certificate." },
+      { ar: "في حالة وجود ممتلكات: نسخة من عقد الملكية، وفي حالة وجود سيارة: صورة من رخصة السيارة.", en: "If applicable: property ownership contract; for a car, a copy of the vehicle license." }
+    ],
+    notes: [
+      { ar: "جميع المستندات يجب ترجمتها لدى مكتب ترجمة معتمد.", en: "All documents must be translated by an accredited translation office." }
+    ]
+  },
+
+  "visa-canada": {
+    flag: "🇨🇦",
+    title: "visa-canada_title",
+    desc: "visa-canada_desc",
+    documents: [
+      { ar: "جواز سفر ساري لمدة لا تقل عن 6 أشهر.", en: "Passport valid for at least 6 months." },
+      { ar: "صورة شخصية حديثة مقاس 3.5 × 4.5 سم، بخلفية بيضاء.", en: "Recent 3.5 × 4.5 cm photo with a white background." },
+      { ar: "كشف حساب بنكي عن آخر 6 أشهر باللغة الإنجليزية.", en: "Bank statement for the last 6 months in English." },
+      { ar: "خطاب HR من جهة العمل، أو سجل تجاري وبطاقة ضريبية لأصحاب الأعمال.", en: "HR letter from employer, or commercial register and tax card for business owners." },
+      { ar: "شهادة تحركات.", en: "Movement certificate." },
+      { ar: "قيد عائلي.", en: "Family registration certificate." },
+      { ar: "للأطفال: شهادات الميلاد والقيد المدرسي.", en: "For children: birth certificates and school enrollment certificate." },
+      { ar: "في حالة وجود ممتلكات: نسخة من عقد الملكية، وفي حالة وجود سيارة: صورة من رخصة السيارة.", en: "If applicable: property ownership contract; for a car, a copy of the vehicle license." }
+    ],
+    notes: [
+      { ar: "جميع المستندات يجب ترجمتها لدى مكتب ترجمة معتمد.", en: "All documents must be translated by an accredited translation office." }
+    ]
+  },
+
+  "visa-india": {
+    flag: "🇮🇳",
+    title: "visa-india_title",
+    desc: "visa-india_desc",
+    documents: [
+      { ar: "جواز سفر ساري لمدة لا تقل عن 6 أشهر.", en: "Passport valid for at least 6 months." },
+      { ar: "صورة شخصية حديثة مقاس 3.5 × 4.5 سم، بخلفية بيضاء.", en: "Recent 3.5 × 4.5 cm photo with a white background." },
+      { ar: "كشف حساب بنكي عن آخر 6 أشهر باللغة الإنجليزية.", en: "Bank statement for the last 6 months in English." },
+      { ar: "خطاب HR من جهة العمل، أو سجل تجاري وبطاقة ضريبية لأصحاب الأعمال.", en: "HR letter from employer, or commercial register and tax card for business owners." },
+      { ar: "شهادة تحركات.", en: "Movement certificate." },
+      { ar: "قيد عائلي.", en: "Family registration certificate." },
+      { ar: "للأطفال: شهادات الميلاد والقيد المدرسي.", en: "For children: birth certificates and school enrollment certificate." },
+      { ar: "في حالة وجود ممتلكات: نسخة من عقد الملكية، وفي حالة وجود سيارة: صورة من رخصة السيارة.", en: "If applicable: property ownership contract; for a car, a copy of the vehicle license." }
+    ],
+    notes: [
+      { ar: "جميع المستندات يجب ترجمتها لدى مكتب ترجمة معتمد.", en: "All documents must be translated by an accredited translation office." }
+    ]
+  },
+
+  "visa-uk": {
+    flag: "🇬🇧",
+    title: "visa-uk_title",
+    desc: "visa-uk_desc",
+    documents: [
+      { ar: "جواز سفر ساري لمدة لا تقل عن 6 أشهر.", en: "Passport valid for at least 6 months." },
+      { ar: "صورة شخصية حديثة مقاس 3.5 × 4.5 سم، بخلفية بيضاء.", en: "Recent 3.5 × 4.5 cm photo with a white background." },
+      { ar: "كشف حساب بنكي عن آخر 6 أشهر باللغة الإنجليزية.", en: "Bank statement for the last 6 months in English." },
+      { ar: "خطاب HR من جهة العمل، أو سجل تجاري وبطاقة ضريبية لأصحاب الأعمال.", en: "HR letter from employer, or commercial register and tax card for business owners." },
+      { ar: "شهادة تحركات.", en: "Movement certificate." },
+      { ar: "قيد عائلي.", en: "Family registration certificate." },
+      { ar: "للأطفال: شهادات الميلاد والقيد المدرسي.", en: "For children: birth certificates and school enrollment certificate." },
+      { ar: "شهادة التخرج.", en: "Graduation certificate." },
+      { ar: "في حالة وجود ممتلكات: نسخة من عقد الملكية، وفي حالة وجود سيارة: صورة من رخصة السيارة.", en: "If applicable: property ownership contract; for a car, a copy of the vehicle license." }
+    ],
+    notes: [
+      { ar: "جميع المستندات يجب ترجمتها لدى مكتب ترجمة معتمد.", en: "All documents must be translated by an accredited translation office." }
+    ]
+  },
+
+  /* الدول التالية تحتاج مراجعة متطلبات كل طلب قبل نشر قائمة نهائية */
+  "visa-uae": {
+    flag: "🇦🇪",
+    title: "visa_uae",
+    desc: "visa_uae_desc",
+    documents: null,
+    custom: {
+      ar: "تختلف المستندات حسب نوع التأشيرة ومدة الإقامة والجهة المقدمة للطلب. تواصل معنا للحصول على قائمة الأوراق المناسبة لحالتك.",
+      en: "Documents vary depending on visa type, length of stay and application channel. Contact us for the checklist relevant to your case."
+    }
+  },
+
+  "visa-thailand": {
+    flag: "🇹🇭",
+    title: "visa_th",
+    desc: "visa_th_desc",
+    documents: null,
+    custom: {
+      ar: "يتم تقديم طلبات التأشيرة للمصريين إلكترونيًا. تختلف المستندات حسب غرض السفر ونوع التأشيرة، لذلك يرجى التواصل معنا للحصول على القائمة المحدثة.",
+      en: "Egyptian applicants submit visa applications online. Documents vary by travel purpose and visa type, so contact us for the updated checklist."
+    }
+  },
+
+  "visa-china": {
+    flag: "🇨🇳",
+    title: "visa-china_title",
+    desc: "visa-china_desc",
+    documents: null,
+    custom: {
+      ar: "تختلف الأوراق حسب نوع التأشيرة والغرض من السفر، سواء سياحة أو زيارة أو أعمال. تواصل معنا لتحديد القائمة المناسبة.",
+      en: "Requirements vary by visa category and travel purpose, such as tourism, visiting or business. Contact us for the relevant checklist."
+    }
+  },
+
+  "visa-japan": {
+    flag: "🇯🇵",
+    title: "visa-japan_title",
+    desc: "visa-japan_desc",
+    documents: null,
+    custom: {
+      ar: "تختلف المستندات حسب غرض السفر وظروف مقدم الطلب. تواصل معنا للحصول على قائمة المتطلبات المناسبة.",
+      en: "Documents vary according to travel purpose and applicant circumstances. Contact us for the relevant checklist."
+    }
+  },
+
+  "visa-azerbaijan": {
+    flag: "🇦🇿",
+    title: "visa-azerbaijan_title",
+    desc: "visa-azerbaijan_desc",
+    documents: null,
+    custom: {
+      ar: "تختلف إجراءات ومتطلبات التأشيرة حسب طريقة التقديم ونوع الطلب. تواصل معنا لمعرفة المتطلبات الحالية.",
+      en: "Visa procedures and requirements vary by application method and visa type. Contact us for current requirements."
+    }
+  },
+
+  "visa-turkey": {
+    flag: "🇹🇷",
+    title: "visa-turkey_title",
+    desc: "visa-turkey_desc",
+    documents: null,
+    custom: {
+      ar: "تختلف متطلبات التأشيرة التركية حسب عمر المتقدم والتأشيرات أو الإقامات التي يحملها ونوع الطلب. تواصل معنا لمراجعة حالتك.",
+      en: "Turkish visa requirements depend on the applicant's age, existing visas or residence permits, and application type. Contact us to review your case."
+    }
+  }
+};
+
+/* =========================================
+   صفحة تفاصيل التأشيرة
+========================================= */
+
+function visaDetailPage(route) {
+  const v = visaDetails[route];
+  if (!v) return homePage();
+
+  const isArabic = lang === "ar";
+
+
+const customContent = v.custom || {
+  ar: v.ar || "يرجى التواصل معنا لمعرفة متطلبات التأشيرة حسب حالتك.",
+  en: v.en || "Please contact us to confirm the visa requirements for your circumstances."
+};
+
+const documentsHTML = v.documents && v.documents.length
+  ? `
+    <div class="visa-checklist">
+      <h3>${isArabic ? "الأوراق المطلوبة" : "Required Documents"}</h3>
+      <ul>
+        ${v.documents.map((doc, index) => `
+          <li>
+            <span class="visa-check-number">${index + 1}</span>
+            <span>${isArabic ? doc.ar : doc.en}</span>
+          </li>
+        `).join("")}
+      </ul>
+    </div>
+  `
+  : `
+    <div class="visa-custom-note">
+      <h3>${isArabic ? "متطلبات التأشيرة" : "Visa Requirements"}</h3>
+      <p>${isArabic ? customContent.ar : customContent.en}</p>
+    </div>
+  `;
+
+  const notesHTML = v.notes && v.notes.length
+    ? `
+      <div class="visa-important-note">
+        <h3>${isArabic ? "ملاحظات مهمة" : "Important Notes"}</h3>
+        <ul>
+          ${v.notes.map(note => `
+            <li>${isArabic ? note.ar : note.en}</li>
+          `).join("")}
+        </ul>
+      </div>
+    `
+    : "";
+
+  const whatsappMessage = isArabic
+    ? `السلام عليكم، أريد الاستفسار عن ${t(v.title)} ومعرفة تفاصيل تجهيز ملف التأشيرة.`
+    : `Hello, I would like to inquire about ${t(v.title)} and the visa application requirements.`;
+
+  return `
+    ${pageBanner(v.flag + " " + t(v.title), t(v.desc))}
+
+    <section class="section container">
+      <a class="back-btn" href="#/visas">← ${t("nav_visas")}</a>
+
+      <div class="content-box visa-detail-box">
+        <h2>${t(v.title)}</h2>
+
+        <p class="visa-intro-text">
+          ${isArabic
+            ? "يرجى مراجعة قائمة المستندات التالية وتجهيز الأوراق المطلوبة قبل بدء إجراءات التقديم."
+            : "Please review the following checklist and prepare the required documents before starting your application."}
+        </p>
+
+        ${documentsHTML}
+        ${notesHTML}
+
+        <div class="visa-disclaimer">
+          ${isArabic
+            ? "تنبيه: هذه قائمة إرشادية وفق البيانات المتاحة لدى Roaa Travels، وقد تطلب السفارة أو مركز التأشيرات مستندات إضافية حسب حالة كل متقدم. يجب التأكد من المتطلبات النهائية قبل التقديم."
+            : "Notice: This is an indicative checklist based on information available to Roaa Travels. The embassy or visa center may request additional documents depending on each applicant's circumstances. Always confirm the final requirements before applying."}
+        </div>
+
+        <a class="btn visa-contact-btn" target="_blank" rel="noopener"
+           href="${waLink(whatsappMessage)}">
+          ${isArabic ? "استفسر عن التأشيرة عبر واتساب" : "Ask About This Visa on WhatsApp"}
+        </a>
+      </div>
+    </section>
+
+    ${inquiryForm()}
+  `;
+}
+
+// صفحات التأشيرات الجديدة — محتوى إرشادي عام وليس قائمة رسمية للمستندات.
+additionalVisaCountries.forEach(country => {
+
+  const countryNameAr = country.ar.replace("تأشيرة ", "");
+  const countryNameEn = country.en.replace(" Visa", "");
+
+  visaDetails[country.route] = {
+    flag:country.flag,
+    title:country.route + "_title",
+    desc:country.route + "_desc",
+
+    ar:`نقدم المساعدة الاستشارية بخصوص السفر إلى ${countryNameAr} وتجهيز طلب التأشيرة وفق نوع السفر وحالة مقدم الطلب.
+
+    <br><br><b>خدماتنا قد تشمل:</b>
+
+    <ul>
+      <li>تحديد نوع التأشيرة المناسب لغرض السفر.</li>
+      <li>مراجعة البيانات والمستندات المطلوبة وفق الحالة.</li>
+      <li>المساعدة في تنظيم ملف الطلب.</li>
+      <li>شرح خطوات التقديم ومتابعة الاستفسارات.</li>
+    </ul>`,
+
+    en:`We provide guidance for travel to ${countryNameEn} and visa application preparation based on travel purpose and applicant circumstances.
+
+    <br><br><b>Our assistance may include:</b>
+
+    <ul>
+      <li>Identifying the visa category for the intended travel.</li>
+      <li>Reviewing information and documents relevant to your case.</li>
+      <li>Organizing the application file.</li>
+      <li>Explaining application steps and answering inquiries.</li>
+    </ul>`
+  };
+});
+
+/* =========================================
+   تذاكر الطيران
+========================================= */
+
+
+function flightsPage() {
+  const ar = lang === "ar";
+
+  return `
+    <section class="flight-hero">
+      <div class="flight-hero-overlay"></div>
+      <div class="flight-hero-content container">
+        <span class="flight-eyebrow">
+          ${ar ? "ROAA TRAVELS • FLIGHT SERVICES" : "ROAA TRAVELS • FLIGHT SERVICES"}
+        </span>
+
+        <h1>
+          ${ar
+            ? "رحلتك القادمة تبدأ بخطوة"
+            : "Your Next Journey Starts Here"}
+        </h1>
+
+        <p>
+          ${ar
+            ? "حدد وجهتك وتفاصيل سفرك، وسيبحث فريقنا عن أفضل الرحلات والأسعار المناسبة لك."
+            : "Tell us where you want to go. Our team will find the best flight options for your journey."}
+        </p>
+
+        <div class="flight-hero-points">
+          <span>✈ ${ar ? "اختيارات متعددة" : "Multiple Options"}</span>
+          <span>◆ ${ar ? "مساعدة شخصية" : "Personal Assistance"}</span>
+          <span>✓ ${ar ? "خدمة موثوقة" : "Reliable Service"}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="flight-premium-section container">
+
+      <div class="flight-intro-heading">
+        <div>
+          <span class="flight-small-tag">
+            ${ar ? "احجز رحلتك بسهولة" : "PLAN YOUR FLIGHT"}
+          </span>
+
+          <h2>
+            ${ar ? "طلب تذاكر الطيران" : "Flight Request"}
+          </h2>
+
+          <p>
+            ${ar
+              ? "املأ تفاصيل رحلتك وسنتواصل معك بأفضل الاختيارات المتاحة."
+              : "Complete your trip details and we'll get back to you with suitable options."}
+          </p>
+        </div>
+
+        <div class="flight-intro-icon">✈️</div>
+      </div>
+
+      <form id="flightRequestForm" class="flight-premium-card">
+
+        <!-- نوع الرحلة -->
+        <div class="flight-block">
+
+          <div class="flight-block-heading">
+            <span class="flight-step-number">01</span>
+            <div>
+              <h3>${ar ? "نوع الرحلة" : "Trip Type"}</h3>
+              <p>${ar ? "اختر نوع خط سير رحلتك" : "Choose your itinerary type"}</p>
+            </div>
+          </div>
+
+          <div class="flight-type-options premium-types">
+
+            <label class="flight-type-option">
+              <input type="radio" name="tripType" id="flightRoundTrip" value="round" checked>
+              <span class="premium-type-content">
+                <span class="premium-type-icon">↔</span>
+                <strong>${ar ? "ذهاب وعودة" : "Round Trip"}</strong>
+                <small>${ar ? "رحلة عودة" : "Return journey"}</small>
+              </span>
+            </label>
+
+            <label class="flight-type-option">
+              <input type="radio" name="tripType" id="flightOneWay" value="oneway">
+              <span class="premium-type-content">
+                <span class="premium-type-icon">→</span>
+                <strong>${ar ? "ذهاب فقط" : "One Way"}</strong>
+                <small>${ar ? "وجهة واحدة" : "Single journey"}</small>
+              </span>
+            </label>
+
+            <label class="flight-type-option">
+              <input type="radio" name="tripType" id="flightMultiCity" value="multi">
+              <span class="premium-type-content">
+                <span class="premium-type-icon">🌍</span>
+                <strong>${ar ? "وجهات متعددة" : "Multi-City"}</strong>
+                <small>${ar ? "أكثر من وجهة" : "Multiple destinations"}</small>
+              </span>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- خط الرحلة -->
+        <div class="flight-block">
+
+          <div class="flight-block-heading">
+            <span class="flight-step-number">02</span>
+            <div>
+              <h3>${ar ? "تفاصيل الرحلة" : "Your Route"}</h3>
+              <p>${ar ? "من أين ستبدأ وإلى أين ستذهب؟" : "Where are you flying from and to?"}</p>
+            </div>
+          </div>
+
+          <div class="flight-premium-grid">
+
+            <div class="flight-field premium-field">
+              <label for="flightFrom">
+                <span>🛫</span>
+                ${ar ? "مدينة المغادرة" : "Departure City"}
+              </label>
+
+              <input id="flightFrom" type="text" required
+                placeholder="${ar ? "مثال: القاهرة أو CAI" : "e.g. Cairo or CAI"}">
+            </div>
+
+            <div class="flight-field premium-field">
+              <label for="flightTo">
+                <span>🛬</span>
+                ${ar ? "مدينة الوصول" : "Destination"}
+              </label>
+
+              <input id="flightTo" type="text" required
+                placeholder="${ar ? "مثال: إسطنبول أو IST" : "e.g. Istanbul or IST"}">
+            </div>
+
+            <div class="flight-field premium-field">
+              <label for="flightDeparture">
+                <span>📅</span>
+                ${ar ? "تاريخ السفر" : "Departure Date"}
+              </label>
+
+              <input id="flightDeparture" type="date" required>
+            </div>
+
+            <div class="flight-field premium-field" id="flightReturnField">
+              <label for="flightReturn">
+                <span>📅</span>
+                ${ar ? "تاريخ العودة" : "Return Date"}
+              </label>
+
+              <input id="flightReturn" type="date">
+            </div>
+
+          </div>
+
+          <div id="flightMultiCityBox" class="flight-multicity-box flight-hidden">
+            <div class="flight-field premium-field">
+              <label for="flightMultiCityDetails">
+                <span>🌍</span>
+                ${ar ? "تفاصيل مسار الوجهات" : "Multi-City Itinerary"}
+              </label>
+
+              <textarea id="flightMultiCityDetails" rows="4"
+                placeholder="${ar
+                  ? "مثال:\nالقاهرة → باريس – 10 يناير\nباريس → روما – 15 يناير\nروما → القاهرة – 20 يناير"
+                  : "Example:\nCairo → Paris – Jan 10\nParis → Rome – Jan 15\nRome → Cairo – Jan 20"}"></textarea>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- المسافرون -->
+        <div class="flight-block">
+
+          <div class="flight-block-heading">
+            <span class="flight-step-number">03</span>
+            <div>
+              <h3>${ar ? "المسافرون" : "Travelers"}</h3>
+              <p>${ar ? "حدد عدد المسافرين في رحلتك" : "How many people are traveling?"}</p>
+            </div>
+          </div>
+
+          <div class="flight-premium-travelers">
+
+            <div class="flight-premium-counter">
+              <div class="flight-counter-info">
+                <span class="flight-counter-icon">👤</span>
+                <div>
+                  <strong>${ar ? "بالغين" : "Adults"}</strong>
+                  <small>${ar ? "12 سنة فأكثر" : "12 years and above"}</small>
+                </div>
+              </div>
+
+              <div class="flight-counter-controls">
+                <button type="button" data-flight-counter="adults" data-delta="-1">−</button>
+                <span id="flightAdultsCount">1</span>
+                <button type="button" data-flight-counter="adults" data-delta="1">+</button>
+              </div>
+            </div>
+
+            <div class="flight-premium-counter">
+              <div class="flight-counter-info">
+                <span class="flight-counter-icon">🧒</span>
+                <div>
+                  <strong>${ar ? "أطفال" : "Children"}</strong>
+                  <small>${ar ? "2 – 11 سنة" : "2–11 years"}</small>
+                </div>
+              </div>
+
+              <div class="flight-counter-controls">
+                <button type="button" data-flight-counter="children" data-delta="-1">−</button>
+                <span id="flightChildrenCount">0</span>
+                <button type="button" data-flight-counter="children" data-delta="1">+</button>
+              </div>
+            </div>
+
+            <div class="flight-premium-counter">
+              <div class="flight-counter-info">
+                <span class="flight-counter-icon">👶</span>
+                <div>
+                  <strong>${ar ? "رضع" : "Infants"}</strong>
+                  <small>${ar ? "أقل من سنتين" : "Under 2 years"}</small>
+                </div>
+              </div>
+
+              <div class="flight-counter-controls">
+                <button type="button" data-flight-counter="infants" data-delta="-1">−</button>
+                <span id="flightInfantsCount">0</span>
+                <button type="button" data-flight-counter="infants" data-delta="1">+</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- تفضيلات -->
+        <div class="flight-block">
+
+          <div class="flight-block-heading">
+            <span class="flight-step-number">04</span>
+            <div>
+              <h3>${ar ? "تفضيلات السفر" : "Travel Preferences"}</h3>
+              <p>${ar ? "اختيارات تساعدنا في البحث عن رحلتك" : "Help us find the best options for you"}</p>
+            </div>
+          </div>
+
+          <div class="flight-premium-grid">
+
+            <div class="flight-field premium-field">
+              <label for="flightCabin">
+                <span>💺</span>
+                ${ar ? "درجة السفر" : "Cabin Class"}
+              </label>
+
+              <select id="flightCabin">
+                <option value="economy">${ar ? "اقتصادية Economy" : "Economy"}</option>
+                <option value="premium">${ar ? "اقتصادية مميزة Premium Economy" : "Premium Economy"}</option>
+                <option value="business">${ar ? "رجال أعمال Business" : "Business"}</option>
+                <option value="first">${ar ? "درجة أولى First Class" : "First Class"}</option>
+              </select>
+            </div>
+
+            <div class="flight-field premium-field">
+              <label for="flightAirline">
+                <span>✈️</span>
+                ${ar ? "شركة الطيران المفضلة" : "Preferred Airline"}
+              </label>
+
+              <input id="flightAirline"
+                placeholder="${ar ? "اختياري" : "Optional"}">
+            </div>
+
+            <div class="flight-field premium-field">
+              <label for="flightBudget">
+                <span>💰</span>
+                ${ar ? "الميزانية التقريبية" : "Approximate Budget"}
+              </label>
+
+              <input id="flightBudget"
+                placeholder="${ar ? "اختياري – مثال 20,000 جنيه" : "Optional – e.g. $500"}">
+            </div>
+
+            <div class="flight-field premium-field">
+              <label for="flightBaggage">
+                <span>🧳</span>
+                ${ar ? "الأمتعة" : "Baggage"}
+              </label>
+
+              <select id="flightBaggage">
+                <option value="any">${ar ? "حسب أفضل سعر" : "Best available fare"}</option>
+                <option value="cabin">${ar ? "شنطة كابينة فقط" : "Cabin baggage only"}</option>
+                <option value="one">${ar ? "شنطة واحدة" : "1 checked bag"}</option>
+                <option value="two">${ar ? "شنطتين" : "2 checked bags"}</option>
+                <option value="more">${ar ? "أكثر من شنطتين" : "More than 2 bags"}</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="flight-premium-checkboxes">
+
+            <label class="flight-check premium-check">
+              <input type="checkbox" id="flightDirect">
+              <span class="premium-check-mark"></span>
+              <span>
+                <strong>${ar ? "أفضل رحلة مباشرة" : "Prefer direct flights"}</strong>
+                <small>${ar ? "بدون توقف قدر الإمكان" : "Non-stop if possible"}</small>
+              </span>
+            </label>
+
+            <label class="flight-check premium-check">
+              <input type="checkbox" id="flightFlexible">
+              <span class="premium-check-mark"></span>
+              <span>
+                <strong>${ar ? "مواعيد سفر مرنة" : "Flexible dates"}</strong>
+                <small>${ar ? "يمكن تغيير موعد السفر" : "Dates may be adjusted"}</small>
+              </span>
+            </label>
+
+          </div>
+
+        </div>
+
+        <!-- بيانات التواصل -->
+        <div class="flight-block">
+
+          <div class="flight-block-heading">
+            <span class="flight-step-number">05</span>
+            <div>
+              <h3>${ar ? "بيانات التواصل" : "Contact Details"}</h3>
+              <p>${ar ? "علشان نقدر نرجعلك بأفضل العروض" : "So we can contact you with suitable options"}</p>
+            </div>
+          </div>
+
+          <div class="flight-premium-grid">
+
+            <div class="flight-field premium-field">
+              <label for="flightCustomerName">
+                <span>👤</span>
+                ${ar ? "الاسم بالكامل" : "Full Name"}
+              </label>
+
+              <input id="flightCustomerName" required
+                placeholder="${ar ? "اكتب اسمك" : "Enter your name"}">
+            </div>
+
+            <div class="flight-field premium-field">
+              <label for="flightCustomerPhone">
+                <span>📱</span>
+                ${ar ? "رقم الواتساب" : "WhatsApp Number"}
+              </label>
+
+              <input id="flightCustomerPhone" type="tel" required
+                placeholder="01xxxxxxxxx">
+            </div>
+
+            <div class="flight-field premium-field flight-full-width">
+              <label for="flightNotes">
+                <span>📝</span>
+                ${ar ? "ملاحظات أو طلبات خاصة" : "Notes or Special Requests"}
+              </label>
+
+              <textarea id="flightNotes" rows="3"
+                placeholder="${ar ? "اكتب أي تفاصيل إضافية هنا..." : "Add any additional details here..."}"></textarea>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- إرسال الطلب -->
+        <div class="flight-premium-submit-area">
+
+          <div class="flight-submit-assurance">
+            <span>🔒</span>
+            <p>
+              ${ar
+                ? "بياناتك تستخدم فقط لمتابعة طلب السفر والتواصل معك."
+                : "Your details are used only to process your travel request and contact you."}
+            </p>
+          </div>
+
+          <button type="submit" class="flight-submit-btn premium-submit">
+            <span>✈️</span>
+            ${ar ? "إرسال طلب الطيران عبر واتساب" : "Send Flight Request via WhatsApp"}
+          </button>
+
+          <p class="flight-request-note">
+            ${ar
+              ? "إرسال الطلب لا يعني تأكيد الحجز. فريق Roaa Travels سيتواصل معك لمراجعة الخيارات والأسعار."
+              : "Submitting this request does not confirm a booking. Roaa Travels will contact you to review available options and fares."}
+          </p>
+
+        </div>
+
+      </form>
+    </section>
+  `;
+}
+
+/* =========================================
+   الرحلات الخارجية - COMING SOON
+========================================= */
+
+function tripsPage() {
+  const ar = lang === "ar";
+
+  return `
+    ${pageBanner(
+      ar ? "الرحلات الخارجية" : "International Trips",
+      ar ? "استعد لاكتشاف العالم مع Roaa Travels" : "Get ready to explore the world with Roaa Travels"
+    )}
+
+    <section class="section container">
+      <div class="coming-soon-scene trips-coming">
+
+        <div class="coming-cloud cloud-one">☁️</div>
+        <div class="coming-cloud cloud-two">☁️</div>
+        <div class="coming-sun">☀️</div>
+
+        <div class="coming-illustration plane-illustration">
+          <span class="plane-emoji">✈️</span>
+          <span class="plane-trail"></span>
+        </div>
+
+        <div class="coming-content">
+          <span class="coming-kicker">
+            ${ar ? "مغامرات جديدة في الطريق" : "NEW ADVENTURES AHEAD"}
+          </span>
+
+          <h2>
+            ${ar ? "العالم مستنيك!" : "The World Is Waiting!"}
+          </h2>
+
+          <p>
+            ${ar
+              ? "بنجهزلك برامج سياحية ووجهات مميزة وتجارب سفر تستحق الانتظار."
+              : "We're preparing amazing destinations, curated tour packages and unforgettable travel experiences."}
+          </p>
+
+          <div class="coming-soon-label">
+            <span class="coming-pulse"></span>
+            ${ar ? "قريباً جداً" : "COMING SOON"}
+          </div>
+
+          <div class="coming-mini-tags">
+            <span>🌍 ${ar ? "وجهات جديدة" : "New Destinations"}</span>
+            <span>🧳 ${ar ? "برامج سياحية" : "Tour Packages"}</span>
+            <span>✨ ${ar ? "تجارب مميزة" : "Unique Experiences"}</span>
+          </div>
+        </div>
+
+        <div class="coming-landscape">
+          <span class="landmark landmark-one">🏛️</span>
+          <span class="landmark landmark-two">🏰</span>
+          <span class="landmark landmark-three">🌴</span>
+          <div class="landscape-ground"></div>
+        </div>
+
+      </div>
+
+      <div class="coming-bottom-note">
+        ${ar
+          ? "وجهتك القادمة أقرب مما تتخيل — تابعنا!"
+          : "Your next destination is closer than you think — stay tuned!"}
+      </div>
+    </section>
+  `;
+}
+
+
+/* =========================================
+   الكروز - COMING SOON
+========================================= */
+
+function cruisesPage() {
+  const ar = lang === "ar";
+
+  return `
+    ${pageBanner(
+      ar ? "رحلات الكروز" : "Cruise Holidays",
+      ar ? "رحلات بحرية وتجارب استثنائية قريباً" : "Extraordinary cruise experiences are coming soon"
+    )}
+
+    <section class="section container">
+      <div class="coming-soon-scene cruise-coming">
+
+        <div class="cruise-sky-sun">☀️</div>
+        <div class="cruise-cloud cruise-cloud-one">☁️</div>
+        <div class="cruise-cloud cruise-cloud-two">☁️</div>
+
+        <div class="cruise-seagull seagull-one">⌁</div>
+        <div class="cruise-seagull seagull-two">⌁</div>
+
+        <div class="coming-content cruise-content">
+          <span class="coming-kicker">
+            ${ar ? "رحلتك البحرية القادمة" : "YOUR NEXT SEA ADVENTURE"}
+          </span>
+
+          <h2>
+            ${ar ? "استعد للإبحار!" : "Get Ready to Sail!"}
+          </h2>
+
+          <p>
+            ${ar
+              ? "بنجهزلك تجارب كروز رائعة، وسفن فاخرة، ورحلات بين أجمل موانئ العالم."
+              : "We're preparing amazing cruise experiences, luxury ships and journeys through the world's most beautiful ports."}
+          </p>
+
+          <div class="coming-soon-label">
+            <span class="coming-pulse"></span>
+            ${ar ? "قريباً جداً" : "COMING SOON"}
+          </div>
+
+          <div class="coming-mini-tags">
+            <span>🚢 ${ar ? "سفن فاخرة" : "Luxury Ships"}</span>
+            <span>🌊 ${ar ? "وجهات بحرية" : "Sea Destinations"}</span>
+            <span>🛳️ ${ar ? "رحلات مميزة" : "Amazing Cruises"}</span>
+          </div>
+        </div>
+
+        <div class="cruise-ship-animation">
+          <span>🚢</span>
+        </div>
+
+        <div class="cruise-waves">
+          <div class="wave wave-one"></div>
+          <div class="wave wave-two"></div>
+          <div class="wave wave-three"></div>
+        </div>
+
+      </div>
+
+      <div class="coming-bottom-note">
+        ${ar
+          ? "البحر واسع... وتجربتك القادمة هتكون أوسع!"
+          : "The sea is vast... and your next experience will be even bigger!"}
+      </div>
+    </section>
+  `;
+}
+
+
+/* =========================================
+   الفنادق - HOTEL REQUEST
+========================================= */
+
+function hotelsPage() {
+  const ar = lang === "ar";
+
+  return `
+    ${pageBanner(
+      ar ? "حجوزات الفنادق" : "Hotel Reservations",
+      ar ? "اختار إقامتك وسيب الباقي علينا" : "Choose your stay and leave the rest to us"
+    )}
+
+    <section class="section container">
+
+      <div class="hotel-request-intro">
+        <div>
+          <span class="hotel-request-kicker">
+            ${ar ? "ROAA TRAVELS · HOTEL SERVICES" : "ROAA TRAVELS · HOTEL SERVICES"}
+          </span>
+
+          <h2>
+            ${ar ? "إقامتك المثالية تبدأ من هنا" : "Your Perfect Stay Starts Here"}
+          </h2>
+
+          <p>
+            ${ar
+              ? "ابعتلنا تفاصيل إقامتك، وفريقنا هيساعدك تلاقي الفندق المناسب لوجهتك وميزانيتك."
+              : "Send us your stay details and our team will help you find the right hotel for your destination and budget."}
+          </p>
+        </div>
+
+        <div class="hotel-intro-icon">🏨</div>
+      </div>
+
+      <form id="inquiryForm" class="form-box hotel-request-form">
+
+        <input type="hidden" name="service"
+          value="${ar ? "حجز فندق" : "Hotel Reservation"}">
+
+        <div class="hotel-form-heading">
+          <span>01</span>
+          <div>
+            <h3>${ar ? "تفاصيل الإقامة" : "Stay Details"}</h3>
+            <p>${ar ? "حدد المكان والتواريخ وعدد النزلاء" : "Choose your destination, dates and guests"}</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+
+          <label>
+            ${ar ? "الوجهة أو المدينة" : "Destination or City"} *
+            <input name="destination" required
+              placeholder="${ar ? "مثال: دبي، إسطنبول، باريس..." : "e.g. Dubai, Istanbul, Paris..."}">
+          </label>
+
+          <label>
+            ${ar ? "تاريخ الوصول" : "Check-in Date"} *
+            <input type="date" name="checkin" id="hotelCheckin" required>
+          </label>
+
+          <label>
+            ${ar ? "تاريخ المغادرة" : "Check-out Date"} *
+            <input type="date" name="checkout" id="hotelCheckout" required>
+          </label>
+
+          <label>
+            ${ar ? "عدد الغرف" : "Number of Rooms"} *
+            <select name="rooms" required>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5+">5+</option>
+            </select>
+          </label>
+
+          <label>
+            ${ar ? "عدد البالغين" : "Adults"} *
+            <select name="adults" required>
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5+">5+</option>
+            </select>
+          </label>
+
+          <label>
+            ${ar ? "عدد الأطفال" : "Children"}
+            <select name="children">
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4+">4+</option>
+            </select>
+          </label>
+
+          <label>
+            ${ar ? "تصنيف الفندق المفضل" : "Preferred Hotel Category"}
+            <select name="hotelCategory">
+              <option value="${ar ? "أي تصنيف" : "Any Category"}">${ar ? "مفتوح لكل الاختيارات" : "Any Category"}</option>
+              <option value="3 Stars">3 ⭐</option>
+              <option value="4 Stars">4 ⭐</option>
+              <option value="5 Stars">5 ⭐</option>
+              <option value="${ar ? "منتجع" : "Resort"}">${ar ? "منتجع سياحي" : "Resort"}</option>
+              <option value="${ar ? "فندق فاخر" : "Luxury Hotel"}">${ar ? "فندق فاخر" : "Luxury Hotel"}</option>
+            </select>
+          </label>
+
+          <label>
+            ${ar ? "الميزانية التقريبية" : "Approximate Budget"}
+            <input name="budget"
+              placeholder="${ar ? "مثال: 5000 جنيه لليلة" : "e.g. $150 per night"}">
+          </label>
+
+          <label>
+            ${ar ? "الاسم بالكامل" : "Full Name"} *
+            <input name="name" required
+              placeholder="${ar ? "اكتب اسمك" : "Enter your name"}">
+          </label>
+
+          <label>
+            ${ar ? "رقم الواتساب" : "WhatsApp Number"} *
+            <input name="phone" type="tel" required
+              placeholder="01xxxxxxxxx">
+          </label>
+
+          <label>
+            ${ar ? "البريد الإلكتروني" : "Email Address"}
+            <input name="email" type="email"
+              placeholder="name@example.com">
+          </label>
+
+          <label class="full">
+            ${ar ? "طلبات أو تفاصيل إضافية" : "Additional Requests"}
+            <textarea name="details" rows="4"
+              placeholder="${ar ? "مثلاً: إفطار، إطلالة بحرية، غرفة متصلة، شهر عسل..." : "e.g. Breakfast, sea view, connecting rooms, honeymoon..."}"></textarea>
+          </label>
+
+          <button class="btn hotel-submit-btn" type="submit">
+            🏨 ${ar ? "إرسال طلب حجز الفندق" : "Send Hotel Request"}
+          </button>
+
+        </div>
+
+        <p id="formMessage" class="hotel-form-message"></p>
+
+        <div class="hotel-form-footnote">
+          ${ar
+            ? "إرسال الطلب لا يعني تأكيد الحجز. فريق Roaa Travels هيتواصل معاك لمراجعة الاختيارات والأسعار."
+            : "Submitting this request does not confirm a booking. Roaa Travels will contact you to review options and prices."}
+        </div>
+
+      </form>
+
+    </section>
+  `;
+}
+/* =========================================
+   فريق العمل
+========================================= */
+
+function teamPage() {
+
+  const employees = [
+    {
+      image:"images/roaa.png",
+      name:"Roaa",
+      arName:"رؤي",
+      positionEn:"Chairman of the Board",
+      positionAr:"رئيس مجلس الإدارة",
+      bioEn:"Leading the company vision and overseeing our travel services.",
+      bioAr:"قيادة رؤية الشركة والإشراف على خدمات السفر والسياحة."
+    },
+
+    {
+      image:"images/ali.png",
+      name:"Ali",
+      arName:"علي",
+      positionEn:"Reservations Manager",
+      positionAr:"مدير قسم الحجوزات",
+      bioEn:"Managing reservations and helping clients find suitable travel options.",
+      bioAr:"إدارة الحجوزات ومساعدة العملاء في اختيار أنسب خيارات السفر."
+    },
+
+    {
+      image:"images/ahmed.png",
+      name:"Ahmed",
+      arName:"أحمد",
+      positionEn:"Sales Manager",
+      positionAr:"مدير قسم المبيعات",
+      bioEn:"Supporting clients and coordinating sales of our travel services.",
+      bioAr:"خدمة العملاء وتنسيق مبيعات خدمات الشركة السياحية."
+    },
+
+    {
+      image:"images/youssef.png",
+      name:"Youssef",
+      arName:"يوسف",
+      positionEn:"IT Manager",
+      positionAr:"مدير قسم تكنولوجيا المعلومات (IT)",
+      bioEn:"Managing the company's technology and digital systems.",
+      bioAr:"إدارة الأنظمة التقنية والحلول الرقمية الخاصة بالشركة."
+    }
+  ];
+
+  return `
+    ${pageBanner(t("team_title"),t("team_intro"))}
+
+    <section class="section container">
+
+      <div class="grid team-grid">
+
+        ${employees.map(employee => `
+          <div class="card team-card">
+
+            <img
+              src="${employee.image}"
+              alt="${lang === "ar" ? employee.arName : employee.name}"
+              loading="lazy">
+
+            <div class="card-body">
+
+              <h3>${lang === "ar" ? employee.arName : employee.name}</h3>
+
+              <p class="position">
+                ${lang === "ar" ? employee.positionAr : employee.positionEn}
+              </p>
+
+              <p>
+                ${lang === "ar" ? employee.bioAr : employee.bioEn}
+              </p>
+
+            </div>
+          </div>
+        `).join("")}
+
+      </div>
+    </section>
+  `;
+}
+
+/* =========================================
+   من نحن
+========================================= */
+
+function aboutPage() {
+  return `
+    ${pageBanner(t("about_title"),t("about_intro"))}
+
+    <section class="section container">
+
+      <div class="content-box">
+        <h2>${t("about_title")}</h2>
+        <p>${t("about_intro")}</p>
+      </div>
+
+      <div class="grid">
+
+        <div class="content-box">
+          <h2>🎯 ${t("vision")}</h2>
+          <p>${t("vision_desc")}</p>
+        </div>
+
+        <div class="content-box">
+          <h2>💼 ${t("mission")}</h2>
+          <p>${t("mission_desc")}</p>
+        </div>
+
+      </div>
+
+      <div class="content-box">
+
+        <h2>${t("location_title")}</h2>
+        <p>${t("location_placeholder")}</p>
+
+        <!--
+          ضع عنوان شركتك الحقيقي مكان العنوان الموجود في الرابط.
+          مثال:
+          https://www.google.com/maps?q=عنوان+الشركة
+        -->
+
+        <div class="map-placeholder">
+          <div>
+
+            <h3>📍 ${t("location_title")}</h3>
+            <p>${t("address_placeholder")}</p>
+
+            <a
+              class="btn"
+              target="_blank"
+              rel="noopener"
+              href="https://www.google.com/maps">
+
+              ${lang === "ar" ? "فتح Google Maps" : "Open Google Maps"}
+            </a>
+
+          </div>
+        </div>
+
+        <p>
+          <b>${t("working_hours")}:</b>
+          ${t("hours_placeholder")}
+        </p>
+
+      </div>
+    </section>
+  `;
+}
+
+/* =========================================
+   تواصل معنا
+========================================= */
+
+function contactPage() {
+  return `
+    ${pageBanner(t("contact_title"),t("contact_intro"))}
+
+    <section class="section container">
+
+      <div class="contact-grid">
+
+        <div class="contact-item">
+          <h3>📧 ${t("contact_email")}</h3>
+          <p>
+            <a href="mailto:roaatravels@gmail.com">
+              roaatravels@gmail.com
+            </a>
+          </p>
+        </div>
+
+        <div class="contact-item">
+          <h3>📱 ${t("contact_phone")}</h3>
+          <p>
+            <a href="https://wa.me/${WHATSAPP}">
+              01069999723
+            </a>
+          </p>
+        </div>
+
+        <div class="contact-item">
+          <h3>📍 ${t("contact_address")}</h3>
+          <p>${t("address_placeholder")}</p>
+        </div>
+
+        <div class="contact-item">
+          <h3>🕐 ${t("working_hours")}</h3>
+          <p>${t("hours_placeholder")}</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    ${inquiryForm()}
+  `;
+}
+
+/* =========================================
+   نظام التنقل الداخلي
+========================================= */
+
+/* =========================================
+   ROAA ADMIN - المرحلة الأولى
+   واجهة إدارية تجريبية بدون قاعدة بيانات
+========================================= */
+
+function adminPage() {
+  return `
+    <div class="ra-admin" dir="rtl">
+      <aside class="ra-sidebar">
+        <div class="ra-admin-brand">
+          <div class="ra-admin-logo">R</div>
+          <div>
+            <strong>ROAA TRAVELS</strong>
+            <small>ADMIN PANEL</small>
+          </div>
+        </div>
+
+        <div class="ra-admin-user">
+          <div class="ra-user-avatar">R</div>
+          <div>
+            <strong>Owner Account</strong>
+            <small>مدير النظام</small>
+          </div>
+        </div>
+
+        <nav class="ra-admin-nav">
+          <button class="active" data-admin-tab="overview">
+            <span>▦</span> الرئيسية
+          </button>
+          <button data-admin-tab="requests">
+            <span>▤</span> طلبات العملاء
+          </button>
+          <button data-admin-tab="offers">
+            <span>％</span> Roaa Offers
+          </button>
+          <button data-admin-tab="customers">
+            <span>♙</span> العملاء
+          </button>
+          <button data-admin-tab="employees">
+            <span>♧</span> الموظفون
+          </button>
+          <button data-admin-tab="reports">
+            <span>▥</span> التقارير
+          </button>
+          <button data-admin-tab="content">
+            <span>▧</span> محتوى الموقع
+          </button>
+          <button data-admin-tab="settings">
+            <span>⚙</span> الإعدادات
+          </button>
+        </nav>
+
+        <a href="#/" class="ra-back-site">← العودة للموقع</a>
+      </aside>
+
+      <main class="ra-admin-main">
+        <header class="ra-admin-topbar">
+          <div>
+            <span class="ra-admin-kicker">ROAA MANAGEMENT SYSTEM</span>
+            <h1 id="raAdminTitle">لوحة التحكم</h1>
+          </div>
+          <a href="#/" class="ra-view-site">مشاهدة الموقع ↗</a>
+        </header>
+
+        <section class="ra-admin-panel active" data-admin-panel="overview">
+          <div class="ra-welcome">
+            <div>
+              <span>WELCOME BACK</span>
+              <h2>أهلاً بك في Roaa Travels 👋</h2>
+              <p>من هنا تقدر تتابع إدارة الموقع وخدمات الشركة.</p>
+            </div>
+            <div class="ra-welcome-icon">✈️</div>
+          </div>
+
+          <div class="ra-stat-grid">
+            <div class="ra-stat-card">
+              <span>طلبات العملاء</span>
+              <strong id="raRequestsCount">0</strong>
+              <small>طلبات مسجلة في هذه الواجهة</small>
+            </div>
+            <div class="ra-stat-card">
+              <span>العروض المنشورة</span>
+              <strong id="raOffersCount">0</strong>
+              <small>العروض المحفوظة تجريبياً</small>
+            </div>
+            <div class="ra-stat-card">
+              <span>العملاء</span>
+              <strong id="raCustomersCount">0</strong>
+              <small>عملاء مسجلون في النظام</small>
+            </div>
+            <div class="ra-stat-card">
+              <span>الموظفون</span>
+              <strong>4</strong>
+              <small>فريق Roaa Travels</small>
+            </div>
+          </div>
+
+          <div class="ra-admin-columns">
+            <div class="ra-admin-box">
+              <div class="ra-box-heading">
+                <h3>الوصول السريع</h3>
+                <span>QUICK ACTIONS</span>
+              </div>
+              <div class="ra-quick-actions">
+                <button data-admin-tab="offers">
+                  <b>＋</b>
+                  <strong>إضافة عرض جديد</strong>
+                  <small>إنشاء عرض سياحي</small>
+                </button>
+                <button data-admin-tab="requests">
+                  <b>▤</b>
+                  <strong>مراجعة الطلبات</strong>
+                  <small>متابعة استفسارات العملاء</small>
+                </button>
+                <button data-admin-tab="employees">
+                  <b>♙</b>
+                  <strong>فريق العمل</strong>
+                  <small>عرض الموظفين</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="ra-admin-box">
+              <div class="ra-box-heading">
+                <h3>حالة النظام</h3>
+                <span>SYSTEM STATUS</span>
+              </div>
+              <div class="ra-system-row">
+                <span class="ra-status-dot"></span>
+                واجهة الإدارة
+                <strong>تعمل</strong>
+              </div>
+              <div class="ra-system-row">
+                <span class="ra-status-dot ra-status-warn"></span>
+                قاعدة البيانات
+                <strong>غير متصلة</strong>
+              </div>
+              <p class="ra-system-note">
+                البيانات الحالية تجريبية ومحفوظة على هذا المتصفح فقط.
+              </p>
+            </div>
+          </div>
+
+          <div class="ra-admin-box ra-next-box">
+            <h3>مراحل التطوير القادمة</h3>
+            <div class="ra-progress-line"><span style="width:20%"></span></div>
+            <p>المرحلة الأولى: تجهيز واجهة الإدارة. ربط قاعدة البيانات وتسجيل الدخول سيتم لاحقاً.</p>
+          </div>
+        </section>
+
+        <section class="ra-admin-panel" data-admin-panel="requests">
+          <div class="ra-section-heading">
+            <div>
+              <h2>طلبات العملاء</h2>
+              <p>مركز متابعة طلبات الخدمات والاستفسارات.</p>
+            </div>
+            <span class="ra-coming-label">بانتظار ربط الطلبات</span>
+          </div>
+          <div class="ra-admin-box">
+            <div class="ra-empty-state">
+              <div>📥</div>
+              <h3>سيظهر سجل الطلبات هنا</h3>
+              <p>طلبات التأشيرات والطيران والفنادق والرحلات ستظهر في مكان واحد بعد ربط النماذج بالنظام المركزي.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="ra-admin-panel" data-admin-panel="offers">
+          <div class="ra-section-heading">
+            <div>
+              <h2>Roaa Offers</h2>
+              <p>إدارة العروض السياحية التي تظهر للعملاء.</p>
+            </div>
+            <button class="ra-primary-btn" id="raShowOfferForm">＋ إضافة عرض</button>
+          </div>
+
+          <form class="ra-admin-box ra-offer-form" id="raOfferForm">
+            <h3>إضافة عرض جديد</h3>
+            <div class="ra-form-grid">
+              <label>عنوان العرض
+                <input name="title" required placeholder="مثال: عرض صيف أوروبا">
+              </label>
+              <label>نوع العرض
+                <select name="type" required>
+                  <option value="">اختر النوع</option>
+                  <option value="flights">Flights - طيران</option>
+                  <option value="packages">Packages - باكدجات</option>
+                  <option value="hotels">Hotels - فنادق</option>
+                  <option value="cruises">Cruises - كروز</option>
+                  <option value="honeymoon">Honeymoon - شهر العسل</option>
+                  <option value="other">Other - أخرى</option>
+                </select>
+              </label>
+              <label>السعر
+                <input name="price" placeholder="مثال: 25000 EGP">
+              </label>
+              <label>تاريخ انتهاء العرض
+                <input name="expiry" type="date">
+              </label>
+              <label class="ra-form-full">وصف العرض
+                <textarea name="description" rows="3" placeholder="اكتب تفاصيل العرض..."></textarea>
+              </label>
+            </div>
+            <div class="ra-form-actions">
+              <button type="submit" class="ra-primary-btn">حفظ تجريبي</button>
+              <button type="button" class="ra-secondary-btn" id="raCancelOffer">إلغاء</button>
+            </div>
+            <p class="ra-demo-warning">تنبيه: الحفظ هنا محلي وتجريبي، ولن ينشر العرض على الموقع العام.</p>
+          </form>
+
+          <div class="ra-admin-box">
+            <div class="ra-box-heading">
+              <h3>العروض المسجلة</h3>
+              <span id="raOfferListCount">0 عروض</span>
+            </div>
+            <div id="raOfferList" class="ra-offer-list"></div>
+          </div>
+        </section>
+
+        <section class="ra-admin-panel" data-admin-panel="customers">
+          <div class="ra-section-heading">
+            <div>
+              <h2>إدارة العملاء</h2>
+              <p>ملف موحد لبيانات العملاء وسجل تعاملاتهم.</p>
+            </div>
+          </div>
+          <div class="ra-admin-box">
+            <div class="ra-empty-state">
+              <div>👥</div>
+              <h3>قاعدة بيانات العملاء</h3>
+              <p>سيتم تجميع بيانات العملاء من الطلبات بعد توصيل النظام بقاعدة البيانات.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="ra-admin-panel" data-admin-panel="employees">
+          <div class="ra-section-heading">
+            <div>
+              <h2>فريق العمل</h2>
+              <p>أعضاء فريق Roaa Travels والأدوار الإدارية.</p>
+            </div>
+          </div>
+          <div class="ra-employee-grid">
+            <div class="ra-employee-card"><div>R</div><strong>رؤى</strong><span>رئيس مجلس الإدارة</span><small>Owner</small></div>
+            <div class="ra-employee-card"><div>A</div><strong>علي</strong><span>مدير قسم الحجوزات</span><small>Reservations</small></div>
+            <div class="ra-employee-card"><div>A</div><strong>أحمد</strong><span>مدير قسم المبيعات</span><small>Sales</small></div>
+            <div class="ra-employee-card"><div>Y</div><strong>يوسف</strong><span>مدير تقنية المعلومات</span><small>IT Manager</small></div>
+          </div>
+          <p class="ra-demo-warning">عرض الموظفين هنا تعريفي فقط. إنشاء الحسابات وتحديد الصلاحيات الفعلية يحتاج نظام تسجيل دخول آمن.</p>
+        </section>
+
+        <section class="ra-admin-panel" data-admin-panel="reports">
+          <div class="ra-section-heading">
+            <div>
+              <h2>التقارير والتحليلات</h2>
+              <p>متابعة أداء الخدمات والمبيعات.</p>
+            </div>
+          </div>
+          <div class="ra-admin-box">
+            <div class="ra-empty-state">
+              <div>📊</div>
+              <h3>التقارير ستظهر هنا</h3>
+              <p>سيتم بناء التقارير بعد توفر بيانات الطلبات والحجوزات الفعلية.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="ra-admin-panel" data-admin-panel="content">
+          <div class="ra-section-heading">
+            <div>
+              <h2>محتوى الموقع</h2>
+              <p>إدارة النصوص والصور والأقسام العامة.</p>
+            </div>
+          </div>
+          <div class="ra-admin-box">
+            <div class="ra-content-row"><strong>الصفحة الرئيسية</strong><span>موجودة حالياً في الكود</span></div>
+            <div class="ra-content-row"><strong>التأشيرات</strong><span>موجودة حالياً في الكود</span></div>
+            <div class="ra-content-row"><strong>الطيران</strong><span>موجودة حالياً في الكود</span></div>
+            <div class="ra-content-row"><strong>ابني رحلتك</strong><span>موجودة حالياً في الكود</span></div>
+            <div class="ra-content-row"><strong>الفنادق</strong><span>موجودة حالياً في الكود</span></div>
+            <p class="ra-demo-warning">هذه قائمة تعريفية فقط؛ تعديل محتوى الصفحات من اللوحة سيتم في مرحلة لاحقة.</p>
+          </div>
+        </section>
+
+        <section class="ra-admin-panel" data-admin-panel="settings">
+          <div class="ra-section-heading">
+            <div>
+              <h2>إعدادات النظام</h2>
+              <p>إعدادات الحساب والاتصال والخدمات.</p>
+            </div>
+          </div>
+          <div class="ra-admin-box">
+            <div class="ra-content-row"><strong>البريد الإلكتروني</strong><span>roaatravels@gmail.com</span></div>
+            <div class="ra-content-row"><strong>واتساب الشركة</strong><span>01069999723</span></div>
+            <div class="ra-content-row"><strong>قاعدة البيانات</strong><span>لم يتم الربط بعد</span></div>
+            <div class="ra-content-row"><strong>تسجيل الدخول</strong><span>لم يتم التفعيل بعد</span></div>
+          </div>
+        </section>
+
+        <footer class="ra-admin-footer">
+          ROAA TRAVELS · ADMIN PANEL · VERSION 1.0
+        </footer>
+      </main>
+    </div>
+  `;
+}
+
+function attachAdminPage() {
+  const root = document.querySelector(".ra-admin");
+  if (!root) return;
+
+  const titles = {
+    overview: "لوحة التحكم",
+    requests: "طلبات العملاء",
+    offers: "Roaa Offers",
+    customers: "إدارة العملاء",
+    employees: "فريق العمل",
+    reports: "التقارير والتحليلات",
+    content: "محتوى الموقع",
+    settings: "الإعدادات"
+  };
+
+  function getOffers() {
+    try {
+      return JSON.parse(localStorage.getItem("roaa_demo_offers") || "[]");
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function showTab(tab) {
+    root.querySelectorAll("[data-admin-panel]").forEach(panel => {
+      panel.classList.toggle("active", panel.dataset.adminPanel === tab);
+    });
+
+    root.querySelectorAll("[data-admin-tab]").forEach(button => {
+      button.classList.toggle("active", button.dataset.adminTab === tab);
+    });
+
+    const title = root.querySelector("#raAdminTitle");
+    if (title) title.textContent = titles[tab] || "لوحة التحكم";
+  }
+
+  root.querySelectorAll("[data-admin-tab]").forEach(button => {
+    button.addEventListener("click", () => showTab(button.dataset.adminTab));
+  });
+
+  const offerForm = root.querySelector("#raOfferForm");
+  const offerFormBox = root.querySelector(".ra-offer-form");
+  const showFormBtn = root.querySelector("#raShowOfferForm");
+  const cancelFormBtn = root.querySelector("#raCancelOffer");
+
+  showFormBtn?.addEventListener("click", () => {
+    offerFormBox.classList.add("visible");
+    offerFormBox.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  cancelFormBtn?.addEventListener("click", () => {
+    offerForm.reset();
+    offerFormBox.classList.remove("visible");
+  });
+
+  function renderOffers() {
+    const offers = getOffers();
+    const list = root.querySelector("#raOfferList");
+    const count = root.querySelector("#raOfferListCount");
+
+    root.querySelector("#raOffersCount").textContent = offers.length;
+    count.textContent = offers.length + " عروض";
+
+    if (!offers.length) {
+      list.innerHTML = `
+        <div class="ra-empty-state ra-empty-small">
+          <div>％</div>
+          <h3>لسه مفيش عروض مسجلة</h3>
+          <p>ابدأ بإضافة أول عرض تجريبي.</p>
+        </div>`;
+      return;
+    }
+
+    list.innerHTML = offers.map((offer, index) => `
+      <div class="ra-offer-item">
+        <div class="ra-offer-symbol">％</div>
+        <div class="ra-offer-info">
+          <strong>${escapeAdminText(offer.title)}</strong>
+          <span>${escapeAdminText(offer.type)} · ${escapeAdminText(offer.price || "السعر غير محدد")}</span>
+          <small>${offer.expiry ? "ينتهي: " + escapeAdminText(offer.expiry) : "لا يوجد تاريخ انتهاء"}</small>
+        </div>
+        <button type="button" class="ra-delete-offer" data-delete-offer="${index}">حذف</button>
+      </div>
+    `).join("");
+
+    list.querySelectorAll("[data-delete-offer]").forEach(button => {
+      button.addEventListener("click", () => {
+        const index = Number(button.dataset.deleteOffer);
+        const current = getOffers();
+        current.splice(index, 1);
+        localStorage.setItem("roaa_demo_offers", JSON.stringify(current));
+        renderOffers();
+      });
+    });
+  }
+
+  offerForm?.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const data = Object.fromEntries(new FormData(offerForm).entries());
+    const offers = getOffers();
+
+    offers.unshift({
+      ...data,
+      createdAt: new Date().toISOString()
+    });
+
+    localStorage.setItem("roaa_demo_offers", JSON.stringify(offers));
+    offerForm.reset();
+    offerFormBox.classList.remove("visible");
+    renderOffers();
+
+    alert("تم حفظ العرض تجريبياً على هذا المتصفح فقط.");
+  });
+
+  function escapeAdminText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    })[char]);
+  }
+
+  renderOffers();
+
+  root.querySelector("#raOffersCount").textContent = getOffers().length;
+  root.querySelector("#raRequestsCount").textContent = "0";
+  root.querySelector("#raCustomersCount").textContent = "0";
+}
+
+function getRoute() {
+  return location.hash.replace("#","") || "/";
+}
+
+function renderPage() {
+
+  const route = getRoute();
+  const app = document.getElementById("app");
+
+  const routes = {
+    "/":homePage,
+    "/visas":visasPage,
+    "/flights":flightsPage,
+    "/plan-trip":tripBuilderPage,
+    "/trips":tripsPage,
+    "/cruises":cruisesPage,
+    "/hotels":hotelsPage,
+    "/team":teamPage,
+    "/about":aboutPage,
+    "/contact":contactPage,
+    "/admin":adminPage,
+  };
+
+  let html;
+
+  if (visaDetails[route.replace("/","")]) {
+    html = visaDetailPage(route.replace("/",""));
+  } else {
+    html = (routes[route] || homePage)();
+  }
+
+  app.innerHTML = html;
+
+  document.querySelectorAll("[data-route]").forEach(link => {
+    link.classList.toggle("active",link.dataset.route === route);
+  });
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+attachInquiryForm();
+attachFlightRequest();
+  // تحديث رابط واتساب حسب الصفحة
+  updateFloatingWhatsApp(route);
+
+  // تشغيل أحداث صفحة تخطيط الرحلة
+  if (route === "/plan-trip") {
+    attachTripBuilder();
+  }
+  if (route === "/admin") {
+  attachAdminPage();
+}
+}
+
+window.addEventListener("hashchange",renderPage);
+/* =========================================
+   FLIGHT REQUEST INTERACTIONS
+========================================= */
+
+function attachFlightRequest() {
+
+  const form = document.getElementById("flightRequestForm");
+  if (!form) return;
+
+  const ar = lang === "ar";
+
+  const counters = {
+    adults: 1,
+    children: 0,
+    infants: 0
+  };
+
+  const departureInput =
+    document.getElementById("flightDeparture");
+
+  const returnInput =
+    document.getElementById("flightReturn");
+
+  const returnField =
+    document.getElementById("flightReturnField");
+
+  const multiCityBox =
+    document.getElementById("flightMultiCityBox");
+
+  const today = new Date();
+
+  const localToday =
+    today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+  departureInput.min = localToday;
+  returnInput.min = localToday;
+
+  /* نوع الرحلة */
+
+  function updateTripType() {
+
+    const tripType =
+      form.querySelector('input[name="tripType"]:checked').value;
+
+    if (tripType === "oneway") {
+
+      returnField.classList.add("flight-hidden");
+      returnInput.required = false;
+      returnInput.value = "";
+
+      multiCityBox.classList.add("flight-hidden");
+
+    } else if (tripType === "multi") {
+
+      returnField.classList.add("flight-hidden");
+      returnInput.required = false;
+      returnInput.value = "";
+
+      multiCityBox.classList.remove("flight-hidden");
+
+    } else {
+
+      returnField.classList.remove("flight-hidden");
+      returnInput.required = true;
+
+      multiCityBox.classList.add("flight-hidden");
+    }
+  }
+
+  form.querySelectorAll('input[name="tripType"]').forEach(input => {
+    input.addEventListener("change", updateTripType);
+  });
+
+  updateTripType();
+
+  /* ضبط تاريخ العودة */
+
+  departureInput.addEventListener("change", function() {
+
+    returnInput.min = departureInput.value;
+
+    if (
+      returnInput.value &&
+      returnInput.value < departureInput.value
+    ) {
+      returnInput.value = "";
+    }
+  });
+
+  /* عدادات المسافرين */
+
+  form.querySelectorAll("[data-flight-counter]").forEach(button => {
+
+    button.addEventListener("click", function() {
+
+      const type = button.dataset.flightCounter;
+      const delta = Number(button.dataset.delta);
+
+      counters[type] += delta;
+
+      if (type === "adults") {
+        counters.adults = Math.max(1, counters.adults);
+      } else {
+        counters[type] = Math.max(0, counters[type]);
+      }
+
+      document.getElementById("flightAdultsCount").textContent =
+        counters.adults;
+
+      document.getElementById("flightChildrenCount").textContent =
+        counters.children;
+
+      document.getElementById("flightInfantsCount").textContent =
+        counters.infants;
+    });
+
+  });
+
+  /* إرسال الطلب */
+
+  form.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const tripType =
+      form.querySelector('input[name="tripType"]:checked').value;
+
+    const from =
+      document.getElementById("flightFrom").value.trim();
+
+    const to =
+      document.getElementById("flightTo").value.trim();
+
+    const departure =
+      departureInput.value;
+
+    const returnDate =
+      returnInput.value;
+
+    const cabin =
+      document.getElementById("flightCabin").value;
+
+    const airline =
+      document.getElementById("flightAirline").value.trim();
+
+    const budget =
+      document.getElementById("flightBudget").value.trim();
+
+    const baggage =
+      document.getElementById("flightBaggage").value;
+
+    const direct =
+      document.getElementById("flightDirect").checked;
+
+    const flexible =
+      document.getElementById("flightFlexible").checked;
+
+    const multiCityDetails =
+      document.getElementById("flightMultiCityDetails").value.trim();
+
+    const name =
+      document.getElementById("flightCustomerName").value.trim();
+
+    const phone =
+      document.getElementById("flightCustomerPhone").value.trim();
+
+    const notes =
+      document.getElementById("flightNotes").value.trim();
+
+    /* التحقق من الوجهات المتعددة */
+
+    if (tripType === "multi" && !multiCityDetails) {
+      alert(ar
+        ? "من فضلك اكتب تفاصيل الوجهات المتعددة."
+        : "Please enter your multi-city itinerary.");
+      return;
+    }
+
+    /* التحقق من تواريخ الرحلة */
+
+    if (
+      tripType === "round" &&
+      returnDate &&
+      returnDate < departure
+    ) {
+      alert(ar
+        ? "تاريخ العودة يجب أن يكون بعد تاريخ السفر."
+        : "Return date must be after departure date.");
+      return;
+    }
+
+    /* أسماء أنواع الرحلات */
+
+    const tripTypeText = {
+      round: ar ? "ذهاب وعودة" : "Round Trip",
+      oneway: ar ? "ذهاب فقط" : "One Way",
+      multi: ar ? "وجهات متعددة" : "Multi-City"
+    };
+
+    /* درجات السفر */
+
+    const cabinText = {
+      economy: ar ? "اقتصادية Economy" : "Economy",
+      premium: ar ? "اقتصادية مميزة Premium Economy" : "Premium Economy",
+      business: ar ? "رجال أعمال Business" : "Business",
+      first: ar ? "درجة أولى First Class" : "First Class"
+    };
+
+    /* الأمتعة */
+
+    const baggageText = {
+      any: ar ? "حسب أفضل سعر" : "Best available fare",
+      cabin: ar ? "شنطة كابينة فقط" : "Cabin baggage only",
+      one: ar ? "شنطة واحدة" : "1 checked bag",
+      two: ar ? "شنطتين" : "2 checked bags",
+      more: ar ? "أكثر من شنطتين" : "More than 2 bags"
+    };
+
+    /* تكوين رسالة واتساب */
+
+    let message;
+
+    if (ar) {
+
+      message = `✈️ طلب تذاكر طيران جديد – Roaa Travels
+
+━━━━━━━━━━━━━━━━━━
+
+🔄 نوع الرحلة: ${tripTypeText[tripType]}
+
+📍 من: ${from}
+🌍 إلى: ${to}
+
+📅 تاريخ السفر: ${departure || "غير محدد"}
+${tripType === "round" ? `📅 تاريخ العودة: ${returnDate || "غير محدد"}` : ""}
+
+${tripType === "multi" ? `🗺️ تفاصيل الوجهات:
+${multiCityDetails}` : ""}
+
+━━━━━━━━━━━━━━━━━━
+
+👥 عدد المسافرين:
+• بالغين: ${counters.adults}
+• أطفال: ${counters.children}
+• رضّع: ${counters.infants}
+
+💺 درجة السفر: ${cabinText[cabin]}
+🧳 الأمتعة: ${baggageText[baggage]}
+
+✈️ رحلة مباشرة: ${direct ? "مفضلة" : "غير محدد"}
+📅 مرونة المواعيد: ${flexible ? "نعم" : "لا"}
+
+🏷️ شركة الطيران المفضلة: ${airline || "غير محددة"}
+💰 الميزانية: ${budget || "غير محددة"}
+
+━━━━━━━━━━━━━━━━━━
+
+👤 اسم العميل: ${name}
+📱 رقم واتساب: ${phone}
+
+📝 ملاحظات:
+${notes || "لا توجد"}
+
+برجاء البحث عن أفضل الأسعار والاختيارات المتاحة.`;
+
+    } else {
+
+      message = `✈️ New Flight Request – Roaa Travels
+
+━━━━━━━━━━━━━━━━━━
+
+🔄 Trip Type: ${tripTypeText[tripType]}
+
+📍 From: ${from}
+🌍 To: ${to}
+
+📅 Departure: ${departure || "Not specified"}
+${tripType === "round" ? `📅 Return: ${returnDate || "Not specified"}` : ""}
+
+${tripType === "multi" ? `🗺️ Multi-City Itinerary:
+${multiCityDetails}` : ""}
+
+━━━━━━━━━━━━━━━━━━
+
+👥 Travelers:
+• Adults: ${counters.adults}
+• Children: ${counters.children}
+• Infants: ${counters.infants}
+
+💺 Cabin: ${cabinText[cabin]}
+🧳 Baggage: ${baggageText[baggage]}
+
+✈️ Direct Flight Preferred: ${direct ? "Yes" : "Not specified"}
+📅 Flexible Dates: ${flexible ? "Yes" : "No"}
+
+🏷️ Preferred Airline: ${airline || "Not specified"}
+💰 Budget: ${budget || "Not specified"}
+
+━━━━━━━━━━━━━━━━━━
+
+👤 Customer Name: ${name}
+📱 WhatsApp: ${phone}
+
+📝 Notes:
+${notes || "None"}
+
+Please find the best available fares and options.`;
+
+    }
+
+    /* فتح واتساب الشركة */
+
+    window.open(
+      waLink(message),
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+  });
+
+}
+/* =========================================
+   نموذج الاستفسار
+========================================= */
+
+function attachInquiryForm() {
+
+  const form = document.getElementById("inquiryForm");
+  if (!form) return;
+
+  form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const message = document.getElementById("formMessage");
+    const button = form.querySelector("button");
+
+    button.disabled = true;
+    message.textContent = t("sending");
+
+    if (!SCRIPT_URL || !SCRIPT_URL.includes("script.google.com")) {
+      message.textContent = t("error");
+      button.disabled = false;
+      return;
+    }
+
+    try {
+
+      await fetch(SCRIPT_URL,{
+        method:"POST",
+        mode:"no-cors",
+        body:new URLSearchParams(new FormData(form))
+      });
+
+      message.textContent = t("sent");
+      form.reset();
+
+    } catch(error) {
+
+      message.textContent = t("error");
+
+    }
+
+    button.disabled = false;
+  });
+}
+
+/* =========================================
+   واتساب العائم
+========================================= */
+
+function updateFloatingWhatsApp(route) {
+
+  const button = document.getElementById("floatingWhatsApp");
+  if (!button) return;
+
+  const routeService = {
+
+    "/visas": lang === "ar" ? "التأشيرات" : "visa services",
+
+    "/flights": lang === "ar"
+      ? "حجز تذاكر الطيران"
+      : "flight bookings",
+
+    "/trips": lang === "ar"
+      ? "الرحلات السياحية"
+      : "tour packages",
+
+    "/cruises": lang === "ar"
+      ? "رحلات الكروز"
+      : "cruise trips",
+
+    "/hotels": lang === "ar"
+      ? "حجز الفنادق"
+      : "hotel bookings",
+
+    "/team": lang === "ar"
+      ? "خدمات Roaa Travels"
+      : "Roaa Travels services",
+
+    "/about": lang === "ar"
+      ? "خدمات Roaa Travels"
+      : "Roaa Travels services",
+
+    "/contact": lang === "ar"
+      ? "التواصل مع الشركة"
+      : "contacting the company",
+
+    "/plan-trip": lang === "ar"
+      ? "تصميم رحلة أحلامك"
+      : "building your dream trip"
+  };
+
+  let service = routeService[route];
+
+  if (!service && route.startsWith("/visa-")) {
+
+    const country = route.replace("/visa-", "");
+
+    service = lang === "ar"
+      ? "تأشيرة " + country
+      : country + " visa";
+  }
+
+  if (!service) {
+
+    service = lang === "ar"
+      ? "خدمات السفر والسياحة"
+      : "travel and tourism services";
+  }
+
+  const message = lang === "ar"
+    ? "السلام عليكم، أريد الاستفسار عن " + service + " من شركة Roaa Travels."
+    : "Hello Roaa Travels, I would like to inquire about " + service + ".";
+
+  button.href = waLink(message);
+}const tripRegions = [
+  {id:"europe",icon:"🇪🇺",ar:"أوروبا",en:"Europe",descAr:"مدن تاريخية، تسوق وطبيعة",descEn:"Historic cities, shopping and nature"},
+  {id:"northAmerica",icon:"🇺🇸",ar:"أمريكا",en:"United States",descAr:"مدن كبيرة وطبيعة ومغامرات",descEn:"Big cities, nature and adventures"},
+  {id:"canada",icon:"🇨🇦",ar:"كندا",en:"Canada",descAr:"مدن وطبيعة وتجارب موسمية",descEn:"Cities, nature and seasonal experiences"},
+  {id:"asia",icon:"🌏",ar:"آسيا",en:"Asia",descAr:"ثقافات مختلفة وشواطئ ومدن عصرية",descEn:"Culture, beaches and modern cities"},
+  {id:"turkey",icon:"🇹🇷",ar:"تركيا",en:"Turkey",descAr:"وجهة مستقلة ومدن متنوعة",descEn:"A favorite destination with diverse cities"},
+  {id:"middleEast",icon:"🕌",ar:"الشرق الأوسط",en:"Middle East",descAr:"وجهات قريبة وتجارب عربية",descEn:"Nearby destinations and Arab experiences"},
+  {id:"africa",icon:"🌍",ar:"أفريقيا",en:"Africa",descAr:"سفاري وشواطئ وثقافات",descEn:"Safari, beaches and culture"},
+  {id:"southAmerica",icon:"🌎",ar:"أمريكا الجنوبية",en:"South America",descAr:"مغامرات وطبيعة خلابة",descEn:"Adventure and spectacular nature"},
+  {id:"oceania",icon:"🌊",ar:"أوقيانوسيا",en:"Oceania",descAr:"أستراليا ونيوزيلندا والجزر",descEn:"Australia, New Zealand and islands"},
+  {id:"caribbean",icon:"🏝️",ar:"الكاريبي والجزر",en:"Caribbean & Islands",descAr:"جزر استوائية وشواطئ",descEn:"Tropical islands and beaches"},
+  {id:"all",icon:"🔎",ar:"كل الوجهات",en:"All Destinations",descAr:"ابحث واستكشف جميع الدول",descEn:"Search and explore all destinations"},
+  {id:"flexible",icon:"✨",ar:"اقترحوا عليّ وجهة",en:"Surprise Me",descAr:"مش محدد، اختاروا لي",descEn:"Not sure yet—help me choose"}
+];
+
+const tripDestinations = [
+
+  // EUROPE
+
+  ["fr","🇫🇷","فرنسا","France","Paris · Nice · Lyon"],
+  ["it","🇮🇹","إيطاليا","Italy","Rome · Milan · Venice · Florence"],
+  ["es","🇪🇸","إسبانيا","Spain","Madrid · Barcelona · Seville"],
+  ["gr","🇬🇷","اليونان","Greece","Athens · Santorini · Mykonos"],
+  ["ch","🇨🇭","سويسرا","Switzerland","Zurich · Geneva · Lucerne"],
+  ["de","🇩🇪","ألمانيا","Germany","Berlin · Munich · Frankfurt"],
+  ["gb","🇬🇧","المملكة المتحدة","United Kingdom","London · Edinburgh · Manchester"],
+  ["nl","🇳🇱","هولندا","Netherlands","Amsterdam · Rotterdam"],
+  ["at","🇦🇹","النمسا","Austria","Vienna · Salzburg"],
+  ["pt","🇵🇹","البرتغال","Portugal","Lisbon · Porto"],
+  ["be","🇧🇪","بلجيكا","Belgium","Brussels · Bruges"],
+  ["cz","🇨🇿","التشيك","Czechia","Prague"],
+  ["hu","🇭🇺","المجر","Hungary","Budapest"],
+  ["pl","🇵🇱","بولندا","Poland","Warsaw · Krakow"],
+  ["se","🇸🇪","السويد","Sweden","Stockholm"],
+  ["no","🇳🇴","النرويج","Norway","Oslo · Bergen"],
+  ["dk","🇩🇰","الدنمارك","Denmark","Copenhagen"],
+  ["fi","🇫🇮","فنلندا","Finland","Helsinki"],
+  ["ie","🇮🇪","أيرلندا","Ireland","Dublin"],
+  ["hr","🇭🇷","كرواتيا","Croatia","Dubrovnik · Split"],
+  ["ro","🇷🇴","رومانيا","Romania","Bucharest"],
+  ["bg","🇧🇬","بلغاريا","Bulgaria","Sofia"],
+  ["rs","🇷🇸","صربيا","Serbia","Belgrade"],
+  ["si","🇸🇮","سلوفينيا","Slovenia","Ljubljana · Lake Bled"],
+  ["sk","🇸🇰","سلوفاكيا","Slovakia","Bratislava"],
+  ["lu","🇱🇺","لوكسمبورج","Luxembourg","Luxembourg City"],
+  ["is","🇮🇸","آيسلندا","Iceland","Reykjavik"],
+  ["cy","🇨🇾","قبرص","Cyprus","Larnaca · Limassol"],
+  ["mt","🇲🇹","مالطا","Malta","Valletta"],
+  ["al","🇦🇱","ألبانيا","Albania","Tirana"],
+  ["me","🇲🇪","مونتينيجرو","Montenegro","Kotor · Budva"],
+  ["ba","🇧🇦","البوسنة والهرسك","Bosnia & Herzegovina","Sarajevo · Mostar"],
+  ["mk","🇲🇰","مقدونيا الشمالية","North Macedonia","Skopje"],
+  ["ee","🇪🇪","إستونيا","Estonia","Tallinn"],
+  ["lv","🇱🇻","لاتفيا","Latvia","Riga"],
+  ["lt","🇱🇹","ليتوانيا","Lithuania","Vilnius"],
+  ["ua","🇺🇦","أوكرانيا","Ukraine","Kyiv · Lviv"],
+  ["frx","🇲🇨","موناكو","Monaco","Monaco"],
+
+  // NORTH AMERICA
+
+  ["us","🇺🇸","الولايات المتحدة","United States","New York · Miami · Orlando · Los Angeles · Las Vegas · San Francisco · Chicago · Hawaii"],
+  ["ca","🇨🇦","كندا","Canada","Toronto · Vancouver · Montreal · Ottawa · Calgary"],
+  ["mx","🇲🇽","المكسيك","Mexico","Mexico City · Cancun · Tulum"],
+
+  // ASIA
+
+  ["jp","🇯🇵","اليابان","Japan","Tokyo · Osaka · Kyoto"],
+  ["cn","🇨🇳","الصين","China","Beijing · Shanghai · Guangzhou"],
+  ["th","🇹🇭","تايلاند","Thailand","Bangkok · Phuket · Chiang Mai"],
+  ["id","🇮🇩","إندونيسيا","Indonesia","Bali · Jakarta"],
+  ["my","🇲🇾","ماليزيا","Malaysia","Kuala Lumpur · Langkawi"],
+  ["sg","🇸🇬","سنغافورة","Singapore","Singapore"],
+  ["kr","🇰🇷","كوريا الجنوبية","South Korea","Seoul · Busan"],
+  ["ph","🇵🇭","الفلبين","Philippines","Manila · Cebu · Boracay"],
+  ["vn","🇻🇳","فيتنام","Vietnam","Hanoi · Ho Chi Minh · Da Nang"],
+  ["in","🇮🇳","الهند","India","Delhi · Mumbai · Goa"],
+  ["lk","🇱🇰","سريلانكا","Sri Lanka","Colombo · Kandy"],
+  ["np","🇳🇵","نيبال","Nepal","Kathmandu"],
+  ["mv","🇲🇻","المالديف","Maldives","Malé · Resort Islands"],
+  ["kz","🇰🇿","كازاخستان","Kazakhstan","Almaty · Astana"],
+  ["uz","🇺🇿","أوزبكستان","Uzbekistan","Samarkand · Tashkent"],
+  ["az","🇦🇿","أذربيجان","Azerbaijan","Baku"],
+  ["ge","🇬🇪","جورجيا","Georgia","Tbilisi · Batumi"],
+  ["am","🇦🇲","أرمينيا","Armenia","Yerevan"],
+  ["hk","🇭🇰","هونج كونج","Hong Kong","Hong Kong"],
+  ["tw","🇹🇼","تايوان","Taiwan","Taipei"],
+  ["kh","🇰🇭","كمبوديا","Cambodia","Siem Reap · Phnom Penh"],
+  ["la","🇱🇦","لاوس","Laos","Luang Prabang"],
+  ["bn","🇧🇳","بروناي","Brunei","Bandar Seri Begawan"],
+  ["mn","🇲🇳","منغوليا","Mongolia","Ulaanbaatar"],
+
+  // TURKEY
+
+  ["tr","🇹🇷","تركيا","Turkey","Istanbul · Antalya · Trabzon · Cappadocia · Bursa · Izmir · Bodrum · Fethiye · Marmaris · Ankara"],
+
+  // MIDDLE EAST
+
+  ["ae","🇦🇪","الإمارات","United Arab Emirates","Dubai · Abu Dhabi · Sharjah"],
+  ["sa","🇸🇦","السعودية","Saudi Arabia","Riyadh · Jeddah · AlUla"],
+  ["qa","🇶🇦","قطر","Qatar","Doha"],
+  ["om","🇴🇲","عمان","Oman","Muscat · Salalah"],
+  ["bh","🇧🇭","البحرين","Bahrain","Manama"],
+  ["kw","🇰🇼","الكويت","Kuwait","Kuwait City"],
+  ["jo","🇯🇴","الأردن","Jordan","Amman · Petra · Aqaba"],
+  ["lb","🇱🇧","لبنان","Lebanon","Beirut"],
+  ["iq","🇮🇶","العراق","Iraq","Baghdad · Erbil"],
+  ["ps","🇵🇸","فلسطين","Palestine","Jerusalem · Bethlehem"],
+  ["ir","🇮🇷","إيران","Iran","Tehran · Shiraz"],
+  ["il","🇮🇱","إسرائيل","Israel","Tel Aviv · Jerusalem"],
+
+  // AFRICA
+
+  ["eg","🇪🇬","مصر","Egypt","Cairo · Alexandria · Sharm El Sheikh · Hurghada · Luxor"],
+  ["ma","🇲🇦","المغرب","Morocco","Marrakech · Casablanca · Fez"],
+  ["tn","🇹🇳","تونس","Tunisia","Tunis · Sousse"],
+  ["za","🇿🇦","جنوب أفريقيا","South Africa","Cape Town · Johannesburg"],
+  ["ke","🇰🇪","كينيا","Kenya","Nairobi · Maasai Mara"],
+  ["tz","🇹🇿","تنزانيا","Tanzania","Zanzibar · Serengeti"],
+  ["sc","🇸🇨","سيشل","Seychelles","Mahé · Praslin"],
+  ["mu","🇲🇺","موريشيوس","Mauritius","Port Louis · Resort areas"],
+  ["gh","🇬🇭","غانا","Ghana","Accra"],
+  ["ng","🇳🇬","نيجيريا","Nigeria","Lagos · Abuja"],
+  ["ug","🇺🇬","أوغندا","Uganda","Kampala"],
+  ["rw","🇷🇼","رواندا","Rwanda","Kigali"],
+  ["sn","🇸🇳","السنغال","Senegal","Dakar"],
+  ["et","🇪🇹","إثيوبيا","Ethiopia","Addis Ababa"],
+  ["cm","🇨🇲","الكاميرون","Cameroon","Douala · Yaoundé"],
+  ["bw","🇧🇼","بوتسوانا","Botswana","Gaborone · Safari"],
+  ["na","🇳🇦","ناميبيا","Namibia","Windhoek · Sossusvlei"],
+  ["zm","🇿🇲","زامبيا","Zambia","Lusaka · Victoria Falls"],
+  ["zw","🇿🇼","زيمبابوي","Zimbabwe","Harare · Victoria Falls"],
+  ["mg","🇲🇬","مدغشقر","Madagascar","Antananarivo · Nosy Be"],
+
+  // SOUTH AMERICA
+
+  ["br","🇧🇷","البرازيل","Brazil","Rio de Janeiro · Sao Paulo"],
+  ["ar","🇦🇷","الأرجنتين","Argentina","Buenos Aires · Patagonia"],
+  ["cl","🇨🇱","تشيلي","Chile","Santiago · Atacama"],
+  ["pe","🇵🇪","بيرو","Peru","Lima · Cusco · Machu Picchu"],
+  ["co","🇨🇴","كولومبيا","Colombia","Bogota · Medellin · Cartagena"],
+  ["ec","🇪🇨","الإكوادور","Ecuador","Quito · Galapagos"],
+  ["uy","🇺🇾","أوروجواي","Uruguay","Montevideo"],
+  ["bo","🇧🇴","بوليفيا","Bolivia","La Paz · Uyuni"],
+  ["py","🇵🇾","باراجواي","Paraguay","Asuncion"],
+  ["ve","🇻🇪","فنزويلا","Venezuela","Caracas"],
+
+  // OCEANIA
+
+  ["au","🇦🇺","أستراليا","Australia","Sydney · Melbourne · Brisbane · Perth"],
+  ["nz","🇳🇿","نيوزيلندا","New Zealand","Auckland · Queenstown"],
+  ["fj","🇫🇯","فيجي","Fiji","Nadi · Islands"],
+  ["pg","🇵🇬","بابوا غينيا الجديدة","Papua New Guinea","Port Moresby"],
+  ["ws","🇼🇸","ساموا","Samoa","Apia"],
+
+  // CARIBBEAN
+
+  ["do","🇩🇴","جمهورية الدومينيكان","Dominican Republic","Punta Cana · Santo Domingo"],
+  ["jm","🇯🇲","جامايكا","Jamaica","Montego Bay · Kingston"],
+  ["bs","🇧🇸","جزر البهاما","Bahamas","Nassau"],
+  ["bb","🇧🇧","باربادوس","Barbados","Bridgetown"],
+  ["aw","🇦🇼","أروبا","Aruba","Oranjestad"],
+  ["cu","🇨🇺","كوبا","Cuba","Havana · Varadero"],
+  ["ag","🇦🇬","أنتيغوا وباربودا","Antigua & Barbuda","St. John's"],
+  ["lc","🇱🇨","سانت لوسيا","Saint Lucia","Castries"]
+
+].map(([id,flag,ar,en,cities]) => {
+
+  let region = "europe";
+
+  if (["us","mx"].includes(id))
+    region = "northAmerica";
+
+  else if (id === "ca")
+    region = "canada";
+
+  else if ([
+    "jp","cn","th","id","my","sg","kr","ph","vn","in","lk","np",
+    "mv","kz","uz","az","ge","am","hk","tw","kh","la","bn","mn"
+  ].includes(id))
+    region = "asia";
+
+  else if (id === "tr")
+    region = "turkey";
+
+  else if ([
+    "ae","sa","qa","om","bh","kw","jo","lb","iq","ps","ir","il"
+  ].includes(id))
+    region = "middleEast";
+
+  else if ([
+    "eg","ma","tn","za","ke","tz","sc","mu","gh","ng","ug","rw",
+    "sn","et","cm","bw","na","zm","zw","mg"
+  ].includes(id))
+    region = "africa";
+
+  else if ([
+    "br","ar","cl","pe","co","ec","uy","bo","py","ve"
+  ].includes(id))
+    region = "southAmerica";
+
+  else if (["au","nz","fj","pg","ws"].includes(id))
+    region = "oceania";
+
+  else if (["do","jm","bs","bb","aw","cu","ag","lc"].includes(id))
+    region = "caribbean";
+
+  return {id,flag,ar,en,cities,region};
+});
+let tripBuilderState = {
+  step: 1,
+  region: "",
+  search: "",
+  destinations: [],
+  cities: {},
+  vibe: [],
+  travelWindow: "",
+  departDate: "",
+  returnDate: "",
+  adults: 2,
+  children: 0,
+  infants: 0,
+  style: "",
+  interests: [],
+  budget: "",
+  name: "",
+  phone: "",
+  notes: ""
+};
+
+const tripVibes = [
+  ["honeymoon","💍","شهر عسل","Honeymoon"],
+  ["family","👨‍👩‍👧","رحلة عائلية","Family Trip"],
+  ["friends","👯","رحلة أصحاب","Friends Trip"],
+  ["solo","🎒","مغامرة فردية","Solo Adventure"],
+  ["business","💼","رحلة عمل","Business Trip"],
+  ["relax","🌴","استرخاء","Relaxation"],
+  ["adventure","🧗","مغامرة","Adventure"],
+  ["culture","🏛️","ثقافة واكتشاف","Culture & Discovery"]
+];
+
+const tripStyles = [
+  ["budget","💰","اقتصادي","Smart Budget"],
+  ["comfort","✨","راحة","Comfort"],
+  ["luxury","💎","فاخر","Luxury"],
+  ["surprise","🎲","اختاروا لي","Surprise Me"]
+];
+
+const tripInterests = [
+  ["beach","🏖️","شواطئ","Beaches"],
+  ["shopping","🛍️","تسوق","Shopping"],
+  ["sightseeing","🏛️","معالم سياحية","Sightseeing"],
+  ["food","🍽️","تجارب طعام","Food"],
+  ["activities","🎢","أنشطة وتجارب","Activities"],
+  ["nature","🌿","طبيعة","Nature"],
+  ["photography","📸","تصوير","Photography"],
+  ["nightlife","🌃","حياة ليلية","Nightlife"],
+  ["history","🗺️","تاريخ","History"],
+  ["wellness","🧘","استجمام","Wellness"]
+];
+
+function tbText(ar,en) {
+  return lang === "ar" ? ar : en;
+}
+
+function tbBudgetLabel(code) {
+
+  const labels = {
+    under20:["أقل من 20 ألف","Under EGP 20K"],
+    "20to50":["20–50 ألف","EGP 20–50K"],
+    "50to100":["50–100 ألف","EGP 50–100K"],
+    "100plus":["أكثر من 100 ألف","Above EGP 100K"],
+    open:["مفتوحة","Flexible"]
+  };
+
+  return labels[code]
+    ? labels[code][lang === "ar" ? 0 : 1]
+    : code;
+}
+
+function tbWindowLabel(code) {
+
+  const labels = {
+    soon:["أقرب فرصة","As soon as possible"],
+    month:["خلال شهر","Within a month"],
+    "3months":["خلال 3 شهور","Within 3 months"],
+    flexible:["مرن","Flexible"]
+  };
+
+  return labels[code]
+    ? labels[code][lang === "ar" ? 0 : 1]
+    : tbText("مرن","Flexible");
+}
+
+function tbName(item) {
+  return lang === "ar" ? item.ar : item.en;
+}
+
+function tbSelectedDestinations() {
+  return tripDestinations.filter(d =>
+    tripBuilderState.destinations.includes(d.id)
+  );
+}
+
+function tbToggleArray(arr,value) {
+  return arr.includes(value)
+    ? arr.filter(x => x !== value)
+    : [...arr,value];
+}
+
+function tbCountriesHTML() {
+
+  const search = tripBuilderState.search.trim().toLowerCase();
+
+  const list = tripDestinations.filter(d => {
+
+    const regionMatch =
+      !tripBuilderState.region ||
+      tripBuilderState.region === "all" ||
+      d.region === tripBuilderState.region ||
+      tripBuilderState.region === "flexible";
+
+    const searchMatch =
+      !search ||
+      d.ar.toLowerCase().includes(search) ||
+      d.en.toLowerCase().includes(search) ||
+      d.cities.toLowerCase().includes(search);
+
+    return regionMatch && searchMatch;
+  });
+
+  if (!list.length) {
+    return `
+      <div class="tb-empty">
+        ${tbText(
+          "مش لاقيين الوجهة دي، جرب اسم تاني.",
+          "No destination found. Try another search."
+        )}
+      </div>
+    `;
+  }
+
+  return list.map(d => {
+
+    const selected = tripBuilderState.destinations.includes(d.id);
+    const cities = d.cities.split(" · ");
+    const picked = tripBuilderState.cities[d.id] || [];
+
+    return `
+      <div class="tb-country-wrap">
+
+        <button type="button"
+          class="tb-country ${selected ? "selected" : ""}"
+          data-tb="country"
+          data-id="${d.id}">
+
+          <span class="tb-flag">${d.flag}</span>
+          <span class="tb-country-name">${tbName(d)}</span>
+          <span class="tb-check">${selected ? "✓" : "＋"}</span>
+        </button>
+
+        ${selected ? `
+          <div class="tb-city-options">
+
+            <small>
+              ${tbText(
+                "اختار مدن (اختياري):",
+                "Select cities (optional):"
+              )}
+            </small>
+
+            ${cities.map(city => `
+              <button type="button"
+                class="tb-city ${picked.includes(city) ? "selected" : ""}"
+                data-tb="city"
+                data-country="${d.id}"
+                data-city="${city}">
+                ${city}
+              </button>
+            `).join("")}
+
+          </div>
+        ` : ""}
+
+      </div>
+    `;
+  }).join("");
+}
+
+function tbChoiceCards(items,selected,type) {
+
+  return items.map(item => `
+    <button type="button"
+      class="tb-choice ${selected.includes(item[0]) ? "selected" : ""}"
+      data-tb="${type}"
+      data-id="${item[0]}">
+
+      <span>${item[1]}</span>
+      <strong>${lang === "ar" ? item[2] : item[3]}</strong>
+    </button>
+  `).join("");
+}
+
+/* =========================================
+   صفحة تخطيط الرحلة
+========================================= */
+
+function tripBuilderPage() {
+
+  const ar = lang === "ar";
+  const s = tripBuilderState;
+
+  const steps = ar
+    ? ["الوجهات","ستايل الرحلة","المواعيد","المسافرون","الميزانية والاهتمامات","بياناتك"]
+    : ["Destinations","Trip Vibe","Dates","Travelers","Budget & Interests","Your Details"];
+
+  const stepNames = ar
+    ? [
+        "اختار العالم اللي نفسك تكتشفه",
+        "إيه نوع الرحلة اللي بتحلم بيها؟",
+        "إمتى حابب تسافر؟",
+        "مين هيسافر معاك؟",
+        "اختار ستايل واهتمامات الرحلة",
+        "خلينا نجهز طلبك"
+      ]
+    : [
+        "Where would you like to explore?",
+        "What kind of trip are you dreaming of?",
+        "When would you like to travel?",
+        "Who is traveling with you?",
+        "Choose your travel style and interests",
+        "Let’s prepare your trip request"
+      ];
+
+  const progress = (s.step / 6) * 100;
+
+  let panel = "";
+
+  /* STEP 1: DESTINATIONS */
+
+  if (s.step === 1) {
+
+    panel = `
+      <div class="tb-region-grid">
+
+        ${tripRegions.map(r => `
+          <button type="button"
+            class="tb-region ${s.region === r.id ? "selected" : ""}"
+            data-tb="region"
+            data-id="${r.id}">
+
+            <span class="tb-region-icon">${r.icon}</span>
+            <strong>${tbName(r)}</strong>
+            <small>${ar ? r.descAr : r.descEn}</small>
+          </button>
+        `).join("")}
+
+      </div>
+
+      <div class="tb-search">
+        <span>🔎</span>
+
+        <input id="tbDestinationSearch"
+          type="search"
+          placeholder="${ar ? "ابحث باسم الدولة أو المدينة..." : "Search a country or city..."}"
+          value="${s.search}">
+      </div>
+
+      <div class="tb-country-heading">
+        <strong>
+          ${ar ? "اختار دولة أو أكتر" : "Select one or more countries"}
+        </strong>
+
+        <span>
+          ${s.destinations.length}
+          ${ar ? "وجهة مختارة" : "selected"}
+        </span>
+      </div>
+
+      <div class="tb-country-list" id="tbCountryList">
+        ${tbCountriesHTML()}
+      </div>
+
+      ${s.destinations.length ? `
+        <div class="tb-selected-box">
+
+          <strong>${ar ? "اختياراتك" : "Your selections"}</strong>
+
+          <div class="tb-pills">
+
+            ${tbSelectedDestinations().map(d => `
+              <span class="tb-pill">
+
+                ${d.flag} ${tbName(d)}
+
+                <button type="button"
+                  data-tb="remove-country"
+                  data-id="${d.id}"
+                  aria-label="Remove">×</button>
+
+              </span>
+            `).join("")}
+
+          </div>
+        </div>
+      ` : ""}
+    `;
+  }
+
+  /* STEP 2: TRIP VIBE */
+
+  if (s.step === 2) {
+
+    panel = `
+      <div class="tb-choice-grid">
+        ${tbChoiceCards(tripVibes,s.vibe,"vibe")}
+      </div>
+
+      <p class="tb-help">
+        ${ar
+          ? "اختار كل الأنواع اللي تناسبك"
+          : "Select any options that fit"}
+      </p>
+    `;
+  }
+
+  /* STEP 3: TRAVEL DATES */
+
+  if (s.step === 3) {
+
+    const presets = [
+      ["soon","أقرب فرصة","As soon as possible"],
+      ["month","خلال شهر","Within a month"],
+      ["3months","خلال 3 شهور","Within 3 months"],
+      ["flexible","لسه مش محدد","Flexible"]
+    ];
+
+    panel = `
+      <div class="tb-choice-grid tb-date-grid">
+
+        ${presets.map(p => `
+          <button type="button"
+            class="tb-choice ${s.travelWindow === p[0] ? "selected" : ""}"
+            data-tb="date-preset"
+            data-id="${p[0]}">
+
+            <span>
+              ${p[0] === "soon" ? "⚡" :
+                p[0] === "month" ? "📅" :
+                p[0] === "3months" ? "🗓️" : "✨"}
+            </span>
+
+            <strong>${ar ? p[1] : p[2]}</strong>
+          </button>
+        `).join("")}
+
+      </div>
+
+      <div class="tb-date-fields">
+
+        <label>
+          ${ar ? "تاريخ السفر (اختياري)" : "Departure date (optional)"}
+          <input type="date" id="tbDepart" value="${s.departDate}">
+        </label>
+
+        <label>
+          ${ar ? "تاريخ العودة (اختياري)" : "Return date (optional)"}
+          <input type="date" id="tbReturn" value="${s.returnDate}">
+        </label>
+
+      </div>
+    `;
+  }
+
+  /* STEP 4: TRAVELERS */
+
+  if (s.step === 4) {
+
+    const counters = [
+      ["adults",ar ? "بالغين" : "Adults",ar ? "12 سنة أو أكثر" : "12+ years"],
+      ["children",ar ? "أطفال" : "Children",ar ? "2–11 سنة" : "2–11 years"],
+      ["infants",ar ? "رضع" : "Infants",ar ? "أقل من سنتين" : "Under 2"]
+    ];
+
+    panel = `
+      <div class="tb-counter-list">
+
+        ${counters.map(c => `
+          <div class="tb-counter">
+
+            <div>
+              <strong>${c[1]}</strong>
+              <small>${c[2]}</small>
+            </div>
+
+            <div class="tb-counter-buttons">
+
+              <button type="button"
+                data-tb="counter"
+                data-id="${c[0]}"
+                data-delta="-1">−</button>
+
+              <b>${s[c[0]]}</b>
+
+              <button type="button"
+                data-tb="counter"
+                data-id="${c[0]}"
+                data-delta="1">＋</button>
+
+            </div>
+
+          </div>
+        `).join("")}
+
+      </div>
+    `;
+  }
+
+  /* STEP 5: STYLE, BUDGET, INTERESTS */
+
+  if (s.step === 5) {
+
+    const budgetOptions = [
+      ["under20","أقل من 20 ألف","Under EGP 20K"],
+      ["20to50","20–50 ألف","EGP 20–50K"],
+      ["50to100","50–100 ألف","EGP 50–100K"],
+      ["100plus","أكثر من 100 ألف","Above EGP 100K"],
+      ["open","مفتوحة","Flexible"]
+    ];
+
+    panel = `
+      <h3 class="tb-subheading">
+        ${ar ? "مستوى الرحلة" : "Travel style"}
+      </h3>
+
+      <div class="tb-choice-grid">
+        ${tbChoiceCards(tripStyles,s.style ? [s.style] : [],"style")}
+      </div>
+
+      <h3 class="tb-subheading">
+        ${ar ? "الميزانية التقريبية (اختياري)" : "Approximate budget (optional)"}
+      </h3>
+
+      <div class="tb-budget-options">
+
+        ${budgetOptions.map(b => `
+          <button type="button"
+            class="tb-budget ${s.budget === b[0] ? "selected" : ""}"
+            data-tb="budget"
+            data-id="${b[0]}">
+
+            ${ar ? b[1] : b[2]}
+          </button>
+        `).join("")}
+
+      </div>
+
+      <h3 class="tb-subheading">
+        ${ar ? "إيه اللي بتحب تعمله؟" : "What do you enjoy?"}
+      </h3>
+
+      <div class="tb-choice-grid tb-interest-grid">
+        ${tbChoiceCards(tripInterests,s.interests,"interest")}
+      </div>
+    `;
+  }
+
+  /* STEP 6: SUMMARY */
+
+  if (s.step === 6) {
+
+    const selected = tbSelectedDestinations().map(d => `
+      ${d.flag} ${tbName(d)}
+      ${tripBuilderState.cities[d.id]?.length
+        ? `<small>${tripBuilderState.cities[d.id].join(" · ")}</small>`
+        : ""}
+    `).join("<br>");
+
+    const vibeText = s.vibe.map(id => {
+      const v = tripVibes.find(x => x[0] === id);
+      return v ? (ar ? v[2] : v[3]) : id;
+    }).join("، ") || (ar ? "غير محدد" : "Not specified");
+
+    const styleItem = tripStyles.find(x => x[0] === s.style);
+
+    const interests = s.interests.map(id => {
+      const v = tripInterests.find(x => x[0] === id);
+      return v ? (ar ? v[2] : v[3]) : id;
+    }).join("، ") || (ar ? "غير محدد" : "Not specified");
+
+    panel = `
+      <div class="tb-summary">
+
+        <h3>
+          ${ar ? "ملخص رحلة أحلامك ✨" : "Your Dream Trip Summary ✨"}
+        </h3>
+
+        <div class="tb-summary-grid">
+
+          <div>
+            <span>🌍</span>
+            <strong>${ar ? "الوجهات" : "Destinations"}</strong>
+            <p>
+              ${selected || (ar ? "وجهة مرنة" : "Flexible destination")}
+            </p>
+          </div>
+
+          <div>
+            <span>🎯</span>
+            <strong>${ar ? "نوع الرحلة" : "Trip vibe"}</strong>
+            <p>${vibeText}</p>
+          </div>
+
+          <div>
+            <span>📅</span>
+            <strong>${ar ? "الموعد" : "Travel window"}</strong>
+            <p>
+              ${s.travelWindow ? tbWindowLabel(s.travelWindow) : "—"}
+              ${s.departDate ? `<br>${s.departDate}` : ""}
+              ${s.returnDate ? ` – ${s.returnDate}` : ""}
+            </p>
+          </div>
+
+          <div>
+            <span>👥</span>
+            <strong>${ar ? "المسافرون" : "Travelers"}</strong>
+            <p>
+              ${s.adults} ${ar ? "بالغ" : "adults"} ·
+              ${s.children} ${ar ? "أطفال" : "children"} ·
+              ${s.infants} ${ar ? "رضع" : "infants"}
+            </p>
+          </div>
+
+          <div>
+            <span>💎</span>
+            <strong>${ar ? "الستايل" : "Style"}</strong>
+            <p>
+              ${styleItem
+                ? (ar ? styleItem[2] : styleItem[3])
+                : (ar ? "غير محدد" : "Not specified")}
+            </p>
+          </div>
+
+          <div>
+            <span>💰</span>
+            <strong>${ar ? "الميزانية" : "Budget"}</strong>
+            <p>
+              ${s.budget
+                ? tbBudgetLabel(s.budget)
+                : (ar ? "مرنة / غير محددة" : "Flexible / not specified")}
+            </p>
+          </div>
+
+          <div>
+            <span>✨</span>
+            <strong>${ar ? "الاهتمامات" : "Interests"}</strong>
+            <p>${interests}</p>
+          </div>
+
+        </div>
+
+        <div class="tb-final-fields">
+
+          <label>
+            ${ar ? "اسمك" : "Your name"}
+
+            <input id="tbName"
+              type="text"
+              value="${s.name}"
+              placeholder="${ar ? "الاسم بالكامل" : "Full name"}"
+              required>
+          </label>
+
+          <label>
+            ${ar ? "رقم واتساب" : "WhatsApp number"}
+
+            <input id="tbPhone"
+              type="tel"
+              value="${s.phone}"
+              placeholder="${ar ? "رقم للتواصل" : "Contact number"}"
+              required>
+          </label>
+
+          <label class="tb-notes-label">
+            ${ar ? "أي تفاصيل إضافية؟ (اختياري)" : "Anything else? (optional)"}
+
+            <textarea id="tbNotes"
+              rows="3"
+              placeholder="${ar ? "طلبات خاصة أو تفاصيل..." : "Special requests or details..."}">${s.notes}</textarea>
+          </label>
+
+        </div>
+
+      </div>
+    `;
+  }
+
+  return `
+    ${pageBanner(
+      ar ? "صمّم رحلة أحلامك" : "Build Your Dream Trip",
+      ar
+        ? "اكتشف الوجهات حول العالم وصمّم رحلتك على مزاجك"
+        : "Explore the world and create a trip that matches your style"
+    )}
+
+    <section class="section container">
+
+      <div class="tb-builder">
+
+        <div class="tb-stepper">
+
+          ${steps.map((name,i) => `
+            <div class="tb-step
+              ${s.step === i+1 ? "active" : ""}
+              ${s.step > i+1 ? "done" : ""}">
+
+              <span>${s.step > i+1 ? "✓" : i+1}</span>
+              <small>${name}</small>
+
+            </div>
+          `).join("")}
+
+        </div>
+
+        <div class="tb-progress">
+          <span style="width:${progress}%"></span>
+        </div>
+
+        <div class="tb-panel-head">
+
+          <span class="tb-step-label">
+            ${ar ? `الخطوة ${s.step} من 6` : `Step ${s.step} of 6`}
+          </span>
+
+          <h2>${stepNames[s.step-1]}</h2>
+
+          <p>
+            ${ar
+              ? "اختياراتك هتساعد فريق Roaa Travels يجهز اقتراح مناسب ليك."
+              : "Your selections help Roaa Travels tailor a proposal for you."}
+          </p>
+
+        </div>
+
+        <div class="tb-panel" id="tbPanel">
+          ${panel}
+        </div>
+
+        <div class="tb-actions">
+
+          ${s.step > 1
+            ? `<button type="button" class="tb-back" data-tb="back">${ar ? "← رجوع" : "← Back"}</button>`
+            : `<span></span>`}
+
+          ${s.step < 6
+            ? `<button type="button" class="tb-next" data-tb="next">${ar ? "التالي" : "Next"} <span>→</span></button>`
+            : `<button type="button" class="tb-send" data-tb="send">${ar ? "✨ إرسال طلب رحلتي عبر واتساب" : "✨ Send My Trip Request via WhatsApp"}</button>`}
+
+        </div>
+
+      </div>
+
+    </section>
+  `;
+}
+/* =========================================
+   INTERACTIONS
+========================================= */
+
+function attachTripBuilder() {
+
+  const app = document.getElementById("app");
+
+  if (!app || !document.getElementById("tbPanel") || app.dataset.tbBound)
+    return;
+
+  app.dataset.tbBound = "1";
+
+  app.addEventListener("click",function(e) {
+
+    const btn = e.target.closest("[data-tb]");
+    if (!btn) return;
+
+    const action = btn.dataset.tb;
+    const id = btn.dataset.id;
+
+    /* اختيار المنطقة */
+
+    if (action === "region") {
+      tripBuilderState.region = id;
+      tripBuilderState.search = "";
+    }
+
+    /* اختيار دولة */
+
+    if (action === "country") {
+
+      tripBuilderState.destinations =
+        tbToggleArray(tripBuilderState.destinations,id);
+
+      if (!tripBuilderState.destinations.includes(id)) {
+        delete tripBuilderState.cities[id];
+      }
+    }
+
+    /* اختيار مدينة */
+
+    if (action === "city") {
+
+      const country = btn.dataset.country;
+      const city = btn.dataset.city;
+
+      tripBuilderState.cities[country] =
+        tbToggleArray(
+          tripBuilderState.cities[country] || [],
+          city
+        );
+    }
+
+    /* إزالة دولة */
+
+    if (action === "remove-country") {
+
+      tripBuilderState.destinations =
+        tripBuilderState.destinations.filter(x => x !== id);
+
+      delete tripBuilderState.cities[id];
+    }
+
+    /* اختيار نوع الرحلة */
+
+    if (action === "vibe") {
+      tripBuilderState.vibe =
+        tbToggleArray(tripBuilderState.vibe,id);
+    }
+
+    /* اختيار الاهتمامات */
+
+    if (action === "interest") {
+      tripBuilderState.interests =
+        tbToggleArray(tripBuilderState.interests,id);
+    }
+
+    /* اختيار ستايل الرحلة */
+
+    if (action === "style") {
+      tripBuilderState.style = id;
+    }
+
+    /* اختيار توقيت السفر */
+
+    if (action === "date-preset") {
+      tripBuilderState.travelWindow = id;
+    }
+
+    /* اختيار الميزانية */
+
+    if (action === "budget") {
+      tripBuilderState.budget = id;
+    }
+
+    /* عدد المسافرين */
+
+    if (action === "counter") {
+
+      const k = id;
+      const delta = Number(btn.dataset.delta);
+
+      tripBuilderState[k] = Math.max(
+        k === "adults" ? 1 : 0,
+        tripBuilderState[k] + delta
+      );
+    }
+
+    /* رجوع */
+
+    if (action === "back") {
+      tripBuilderState.step =
+        Math.max(1,tripBuilderState.step-1);
+    }
+
+    /* التالي */
+
+    if (action === "next") {
+
+      if (
+        tripBuilderState.step === 1 &&
+        tripBuilderState.destinations.length === 0 &&
+        tripBuilderState.region !== "flexible"
+      ) {
+        alert(tbText(
+          "اختار وجهة أو اختار (اقترحوا عليّ وجهة) عشان نكمل.",
+          "Select a destination or choose Surprise Me to continue."
+        ));
+
+        return;
+      }
+
+      if (
+        tripBuilderState.step === 2 &&
+        tripBuilderState.vibe.length === 0
+      ) {
+        alert(tbText(
+          "اختار نوع رحلة واحد على الأقل.",
+          "Choose at least one trip type."
+        ));
+
+        return;
+      }
+
+      tripBuilderState.step =
+        Math.min(6,tripBuilderState.step+1);
+    }
+
+    /* إرسال الطلب */
+
+    if (action === "send") {
+
+      const name =
+        document.getElementById("tbName")?.value.trim() || "";
+
+      const phone =
+        document.getElementById("tbPhone")?.value.trim() || "";
+
+      const notes =
+        document.getElementById("tbNotes")?.value.trim() || "";
+
+      if (!name || !phone) {
+
+        alert(tbText(
+          "اكتب الاسم ورقم الواتساب عشان نقدر نتواصل معاك.",
+          "Please enter your name and WhatsApp number."
+        ));
+
+        return;
+      }
+
+      tripBuilderState.name = name;
+      tripBuilderState.phone = phone;
+      tripBuilderState.notes = notes;
+
+      const ar = lang === "ar";
+      const dests = tbSelectedDestinations();
+
+      const destinations = dests.map(d =>
+        `${d.flag} ${tbName(d)}${
+          tripBuilderState.cities[d.id]?.length
+            ? ` — ${tripBuilderState.cities[d.id].join(", ")}`
+            : ""
+        }`
+      ).join("\n") ||
+        tbText(
+          "وجهة مرنة - اقترحوا عليّ",
+          "Flexible destination - please suggest"
+        );
+
+      const vibes = tripBuilderState.vibe.map(id => {
+        const v = tripVibes.find(x => x[0] === id);
+        return v ? (ar ? v[2] : v[3]) : id;
+      }).join(", ");
+
+      const style = tripStyles.find(x =>
+        x[0] === tripBuilderState.style
+      );
+
+      const interests = tripBuilderState.interests.map(id => {
+        const v = tripInterests.find(x => x[0] === id);
+        return v ? (ar ? v[2] : v[3]) : id;
+      }).join(", ") || "—";
+
+      const msg = ar
+        ? `🌍 طلب تصميم رحلة - Roaa Travels
+
+👤 الاسم: ${name}
+📱 واتساب: ${phone}
+🗺️ الوجهات:
+${destinations}
+🎯 نوع الرحلة: ${vibes || "—"}
+📅 موعد السفر: ${tbWindowLabel(tripBuilderState.travelWindow)}
+🗓️ تاريخ السفر: ${tripBuilderState.departDate || "غير محدد"}
+🗓️ العودة: ${tripBuilderState.returnDate || "غير محدد"}
+👥 المسافرون: ${tripBuilderState.adults} بالغ، ${tripBuilderState.children} طفل، ${tripBuilderState.infants} رضيع
+💎 المستوى: ${style ? style[2] : "غير محدد"}
+💰 الميزانية: ${tripBuilderState.budget ? tbBudgetLabel(tripBuilderState.budget) : "غير محددة"}
+✨ الاهتمامات: ${interests}
+📝 تفاصيل إضافية: ${notes || "لا يوجد"}`
+
+        : `🌍 Trip Design Request - Roaa Travels
+
+👤 Name: ${name}
+📱 WhatsApp: ${phone}
+🗺️ Destinations:
+${destinations}
+🎯 Trip Type: ${vibes || "—"}
+📅 Travel Window: ${tbWindowLabel(tripBuilderState.travelWindow)}
+🗓️ Departure: ${tripBuilderState.departDate || "Not specified"}
+🗓️ Return: ${tripBuilderState.returnDate || "Not specified"}
+👥 Travelers: ${tripBuilderState.adults} adults, ${tripBuilderState.children} children, ${tripBuilderState.infants} infants
+💎 Style: ${style ? style[3] : "Not specified"}
+💰 Budget: ${tripBuilderState.budget ? tbBudgetLabel(tripBuilderState.budget) : "Not specified"}
+✨ Interests: ${interests}
+📝 Additional details: ${notes || "None"}`;
+
+      window.open(waLink(msg),"_blank");
+    }
+
+    tripBuilderRender();
+  });
+
+  /* تحديث الحقول */
+
+  app.addEventListener("input",function(e) {
+
+    if (e.target.id === "tbDestinationSearch") {
+
+      tripBuilderState.search = e.target.value;
+
+      const list = document.getElementById("tbCountryList");
+
+      if (list) {
+        list.innerHTML = tbCountriesHTML();
+      }
+    }
+
+    if (e.target.id === "tbDepart") {
+      tripBuilderState.departDate = e.target.value;
+    }
+
+    if (e.target.id === "tbReturn") {
+      tripBuilderState.returnDate = e.target.value;
+    }
+
+    if (e.target.id === "tbName") {
+      tripBuilderState.name = e.target.value;
+    }
+
+    if (e.target.id === "tbPhone") {
+      tripBuilderState.phone = e.target.value;
+    }
+
+    if (e.target.id === "tbNotes") {
+      tripBuilderState.notes = e.target.value;
+    }
+  });
+}
+
+/* =========================================
+   إعادة عرض صفحة تخطيط الرحلة
+========================================= */
+
+function tripBuilderRender() {
+
+  const app = document.getElementById("app");
+  if (!app) return;
+
+  app.innerHTML = tripBuilderPage();
+
+  updateFloatingWhatsApp("/plan-trip");
+
+  attachTripBuilder();
+}
+
+/* =========================================
+   تشغيل الموقع
+========================================= */
+
+setLanguage(lang);
+renderPage();
+
+</script>
+
+</body>
+</html>
